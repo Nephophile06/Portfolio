@@ -79,6 +79,8 @@ body {
     top: 0;
     left: 0;
     transform: translate(84vw, 32vh) rotate(-16deg);
+    will-change: transform;
+    backface-visibility: hidden;
     animation: home-butterfly-crossing 50s linear -8s infinite;
 }
 
@@ -176,6 +178,8 @@ html[data-motion="off"] .sky-doodles .doodle-flyer {
     /* Let the cloud bank dissolve instead of ending on the hero's clipped edge */
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0, 0, 0, 0) 71%);
     mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0, 0, 0, 0) 71%);
+    will-change: transform;
+    backface-visibility: hidden;
     animation: cloudBankDrift 46s ease-in-out infinite alternate;
 }
 
@@ -190,6 +194,8 @@ html[data-motion="off"] .sky-doodles .doodle-flyer {
         radial-gradient(34% 50% at 88% 64%, rgba(255, 255, 255, 0.8) 0 60%, rgba(255, 255, 255, 0) 61%);
     filter: blur(6px);
     opacity: 0.6;
+    will-change: transform;
+    backface-visibility: hidden;
     animation: cloudPuffDrift 34s ease-in-out infinite alternate;
 }
 

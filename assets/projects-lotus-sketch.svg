@@ -1,0 +1,368 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" width="100%" height="100%" class="lotus-coded-svg" style="overflow:visible;">
+  <defs>
+    <!-- Organic Hand-Drawn Pencil Filter -->
+    <filter id="pencil-rough" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" result="noise" seed="9"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    
+    <!-- Watercolor bleed filter -->
+    <filter id="water-bleed" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="turb" seed="17"/>
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="5" result="displaced"/>
+      <feGaussianBlur in="displaced" stdDeviation="3.5"/>
+    </filter>
+
+    <!-- Water Color Wash Pools -->
+    <radialGradient id="pondWash" cx="50%" cy="58%" r="52%">
+      <stop offset="0%" stop-color="#80d8e6" stop-opacity="0.55"/>
+      <stop offset="35%" stop-color="#9fe0ec" stop-opacity="0.38"/>
+      <stop offset="65%" stop-color="#bdeaf1" stop-opacity="0.18"/>
+      <stop offset="90%" stop-color="#daf4f7" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="pondWashCenter" cx="45%" cy="56%" r="40%">
+      <stop offset="0%" stop-color="#64c7d7" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#90dced" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#c5f0f6" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Lily Pad Gradients -->
+    <radialGradient id="padGradLarge" cx="42%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#a4dc7e"/>
+      <stop offset="42%" stop-color="#6bb159"/>
+      <stop offset="80%" stop-color="#468c3b"/>
+      <stop offset="100%" stop-color="#2c6724"/>
+    </radialGradient>
+
+    <radialGradient id="padGradMed" cx="45%" cy="45%" r="58%">
+      <stop offset="0%" stop-color="#b8e894"/>
+      <stop offset="50%" stop-color="#7fc85e"/>
+      <stop offset="85%" stop-color="#4e973c"/>
+      <stop offset="100%" stop-color="#347026"/>
+    </radialGradient>
+
+    <radialGradient id="padGradMini" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#afe288"/>
+      <stop offset="65%" stop-color="#67b251"/>
+      <stop offset="100%" stop-color="#3c7e2e"/>
+    </radialGradient>
+
+    <!-- Lotus Petal Gradients -->
+    <linearGradient id="petalOuter" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#fff0f5"/>
+      <stop offset="45%" stop-color="#faa8c3"/>
+      <stop offset="82%" stop-color="#ee5d90"/>
+      <stop offset="100%" stop-color="#d9336f"/>
+    </linearGradient>
+
+    <linearGradient id="petalMid" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#ffcfdf"/>
+      <stop offset="78%" stop-color="#f26498"/>
+      <stop offset="100%" stop-color="#d62266"/>
+    </linearGradient>
+
+    <linearGradient id="petalInner" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#fff5f8"/>
+      <stop offset="38%" stop-color="#ff9ab8"/>
+      <stop offset="85%" stop-color="#e83f7d"/>
+      <stop offset="100%" stop-color="#b50f4c"/>
+    </linearGradient>
+
+    <!-- Mini Lotus Petals -->
+    <linearGradient id="petalMini" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#fff0f5"/>
+      <stop offset="50%" stop-color="#f897b7"/>
+      <stop offset="100%" stop-color="#db3270"/>
+    </linearGradient>
+
+    <!-- Golden Center Carpel -->
+    <radialGradient id="lotusCarpel" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#fff9c4"/>
+      <stop offset="45%" stop-color="#fdd835"/>
+      <stop offset="85%" stop-color="#f57f17"/>
+      <stop offset="100%" stop-color="#cf6304"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    /* Ink Lines */
+    .ink-petal { stroke: #451b2c; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: 0.88; }
+    .ink-echo { fill: none; stroke: #451b2c; stroke-width: 0.65; stroke-linecap: round; stroke-opacity: 0.32; }
+    .ink-vein { fill: none; stroke: #19401e; stroke-width: 1.05; stroke-linecap: round; stroke-opacity: 0.65; }
+    .ink-vein-fine { fill: none; stroke: #19401e; stroke-width: 0.65; stroke-linecap: round; stroke-opacity: 0.42; }
+    .crease-line { fill: none; stroke: #581831; stroke-width: 0.75; stroke-linecap: round; stroke-opacity: 0.52; }
+    .stamen-line { fill: none; stroke: #995c00; stroke-width: 1.0; stroke-linecap: round; }
+    .anther-dot { fill: #f39c12; stroke: #b9770e; stroke-width: 0.5; }
+    
+    /* Water Ripples */
+    .ripple-line { fill: none; stroke: #3a7585; stroke-linecap: round; stroke-opacity: 0.52; }
+    .ripple-fine { fill: none; stroke: #5292a1; stroke-linecap: round; stroke-opacity: 0.38; }
+    
+    /* Subtle Floating Animations on nested groups */
+    @keyframes lotusRipplePulse {
+      0%, 100% { transform: scale(1); opacity: 0.52; }
+      50% { transform: scale(1.025) translateY(0.5px); opacity: 0.75; }
+    }
+    @keyframes lotusFloatDrift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-1.8px); }
+    }
+    @keyframes lotusPadSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(0.6deg); }
+    }
+    .anim-rip-1 { animation: lotusRipplePulse 6.5s ease-in-out infinite; transform-origin: center; }
+    .anim-rip-2 { animation: lotusRipplePulse 8s ease-in-out 1.2s infinite; transform-origin: center; }
+    .anim-drift { animation: lotusFloatDrift 6s ease-in-out infinite; }
+    .anim-sway { animation: lotusPadSway 7.5s ease-in-out infinite; transform-origin: center; }
+  </style>
+
+  <!-- 1. WATERCOLOR WASH BACKGROUND -->
+  <g class="water-wash-group">
+    <ellipse cx="255" cy="210" rx="220" ry="70" fill="url(#pondWash)" filter="url(#water-bleed)"/>
+    <ellipse cx="230" cy="205" rx="160" ry="52" fill="url(#pondWashCenter)"/>
+    <ellipse cx="330" cy="215" rx="120" ry="42" fill="url(#pondWashCenter)" opacity="0.6"/>
+  </g>
+
+  <!-- 2. HAND-DRAWN CONCENTRIC WATER RIPPLES -->
+  <g filter="url(#pencil-rough)">
+    <!-- Broad Ambient Ripples -->
+    <path class="ripple-line anim-rip-1" stroke-width="1.3" d="M 50 215 C 95 260, 230 278, 395 262 C 455 255, 488 238, 502 220" />
+    <path class="ripple-fine anim-rip-1" stroke-width="0.75" stroke-dasharray="14 6 26 8" d="M 75 228 C 125 266, 250 284, 385 270 C 440 264, 475 250, 485 236" />
+    
+    <!-- Mid pool ripples embracing pads and flowers -->
+    <path class="ripple-line anim-rip-2" stroke-width="1.4" d="M 95 200 C 105 235, 210 255, 320 246 C 380 240, 422 224, 442 205" />
+    <path class="ripple-fine anim-rip-2" stroke-width="0.85" d="M 118 212 C 148 242, 230 258, 310 248 C 360 244, 402 232, 418 215" />
+
+    <!-- Tight ripples around left pad -->
+    <path class="ripple-line" stroke-width="1.2" stroke-dasharray="28 7 15 5" d="M 72 185 C 68 212, 126 242, 225 236 C 258 234, 272 222, 276 210" />
+    <path class="ripple-fine" stroke-width="0.75" d="M 86 180 C 84 200, 132 226, 212 224 C 242 222, 258 214, 264 202" />
+
+    <!-- Tight ripples around right pad and mini bloom -->
+    <path class="ripple-line" stroke-width="1.15" d="M 312 232 C 334 254, 412 258, 460 238 C 482 228, 492 214, 482 200" />
+    <path class="ripple-fine" stroke-width="0.7" d="M 334 240 C 356 258, 420 260, 455 244" />
+    
+    <!-- Delicate central pool ripple underneath lotus -->
+    <path class="ripple-line" stroke-width="1.1" stroke-dasharray="18 5 35 6" d="M 205 205 C 220 220, 280 222, 312 206" />
+  </g>
+
+  <!-- 3. LARGE LEFT LILY PAD (Foreground floating leaf) -->
+  <g transform="translate(85, 185)">
+    <g class="anim-sway" filter="url(#pencil-rough)">
+      <!-- Base leaf shape (flat floating perspective) -->
+      <path d="M 35 8 C 65 -4, 110 0, 132 18 C 148 34, 142 58, 115 70 C 85 82, 35 78, 12 60 C -6 45 -2 20 24 10 Z" 
+            fill="url(#padGradLarge)" stroke="#1a3d1f" stroke-width="1.6" stroke-linejoin="round"/>
+      
+      <!-- Ink echo stroke -->
+      <path class="ink-echo" stroke="#1a3d1f" d="M 36 10 C 64 -2, 108 2, 130 19 C 145 35, 140 56, 113 68"/>
+
+      <!-- Notch cut towards center (76, 38) -->
+      <path d="M 76 38 L 132 18" class="ink-vein" stroke-width="1.5"/>
+      <path d="M 76 38 L 128 24" class="ink-vein-fine" stroke-width="0.7" stroke-opacity="0.38"/>
+
+      <!-- Radiating Veins -->
+      <path class="ink-vein" stroke-width="1.25" d="M 76 38 C 62 24, 48 15, 36 9"/>
+      <path class="ink-vein" stroke-width="1.2" d="M 76 38 C 84 22, 95 12, 106 4"/>
+      <path class="ink-vein" stroke-width="1.25" d="M 76 38 C 50 35, 30 35, 12 38"/>
+      <path class="ink-vein" stroke-width="1.3" d="M 76 38 C 48 50, 30 60, 18 68"/>
+      <path class="ink-vein" stroke-width="1.2" d="M 76 38 C 68 56, 60 68, 52 76"/>
+      <path class="ink-vein" stroke-width="1.2" d="M 76 38 C 88 56, 96 68, 102 74"/>
+      <path class="ink-vein" stroke-width="1.15" d="M 76 38 C 105 52, 120 58, 128 60"/>
+      
+      <!-- Fine sub-veinlets -->
+      <path class="ink-vein-fine" d="M 58 28 C 48 20, 38 18, 30 18"/>
+      <path class="ink-vein-fine" d="M 90 28 C 100 20, 108 18, 115 18"/>
+      <path class="ink-vein-fine" d="M 44 46 C 34 52, 24 55, 16 57"/>
+      <path class="ink-vein-fine" d="M 72 54 C 66 64, 60 70, 54 74"/>
+
+      <!-- Water droplets on pad -->
+      <ellipse cx="62" cy="28" rx="3.5" ry="2.2" fill="#ffffff" opacity="0.85"/>
+      <ellipse cx="61" cy="27.5" rx="1.2" ry="0.8" fill="#ffffff"/>
+
+      <ellipse cx="98" cy="46" rx="2.5" ry="1.6" fill="#ffffff" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- 4. SECONDARY RIGHT LILY PAD (Floating leaf) -->
+  <g transform="translate(295, 195)">
+    <g class="anim-sway" filter="url(#pencil-rough)">
+      <path d="M 18 5 C 40 -6, 75 -2, 92 12 C 105 24, 100 44, 78 54 C 55 62, 18 58, 2 44 C -8 32 -4 14 18 5 Z" 
+            fill="url(#padGradMed)" stroke="#1a3d1f" stroke-width="1.45" stroke-linejoin="round"/>
+      <path class="ink-echo" stroke="#1a3d1f" d="M 19 7 C 39 -4, 73 -1, 90 13 C 103 25, 98 42, 76 52"/>
+      
+      <!-- Notch -->
+      <path d="M 48 24 L 92 12" class="ink-vein" stroke-width="1.35"/>
+      <!-- Veins -->
+      <path class="ink-vein" d="M 48 24 C 35 14, 22 10, 10 7"/>
+      <path class="ink-vein" d="M 48 24 C 28 28, 12 32, 2 36"/>
+      <path class="ink-vein" d="M 48 24 C 42 38, 36 48, 30 54"/>
+      <path class="ink-vein" d="M 48 24 C 58 40, 65 48, 72 52"/>
+      <path class="ink-vein" d="M 48 24 C 65 28, 78 26, 88 22"/>
+      
+      <!-- Dewdrop -->
+      <ellipse cx="38" cy="18" rx="2.8" ry="1.8" fill="#ffffff" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- 5. FOREGROUND MINI LILY PAD (Bottom-center) -->
+  <g transform="translate(205, 245)">
+    <g filter="url(#pencil-rough)">
+      <ellipse cx="26" cy="11" rx="26" ry="11" fill="url(#padGradMini)" stroke="#1a3d1f" stroke-width="1.2"/>
+      <path class="ink-echo" stroke="#1a3d1f" d="M 3 9 C 10 3, 40 2, 48 9"/>
+      <path d="M 26 11 L 49 7" class="ink-vein" stroke-width="1.0"/>
+      <path class="ink-vein-fine" d="M 26 11 C 14 6, 6 8, 2 9"/>
+      <path class="ink-vein-fine" d="M 26 11 C 16 16, 8 17, 3 18"/>
+      <path class="ink-vein-fine" d="M 26 11 C 30 17, 36 19, 41 20"/>
+    </g>
+  </g>
+
+  <!-- 6. FAR-RIGHT TINY LILY PAD -->
+  <g transform="translate(390, 190)">
+    <g filter="url(#pencil-rough)">
+      <ellipse cx="16" cy="7" rx="16" ry="7" fill="url(#padGradMini)" stroke="#1a3d1f" stroke-width="1.0"/>
+      <path class="ink-echo" stroke="#1a3d1f" d="M 3 6 C 6 2, 24 2, 29 6"/>
+      <path d="M 16 7 L 31 5" class="ink-vein-fine" stroke-width="0.8"/>
+      <path class="ink-vein-fine" d="M 16 7 C 8 4, 3 5, 1 6"/>
+    </g>
+  </g>
+
+  <!-- 7. SMALL BABY LOTUS BLOOM (Nestled gracefully in the water) -->
+  <g transform="translate(178, 232)">
+    <g class="anim-drift" filter="url(#pencil-rough)">
+      <!-- Tiny petals spreading -->
+      <path class="ink-petal" fill="url(#petalMini)" stroke-width="1.1" d="M 12 18 C 2 17, -8 13, -12 7 C -5 4, 3 8, 10 13 Z"/>
+      <path class="ink-petal" fill="url(#petalMini)" stroke-width="1.1" d="M 18 18 C 28 17, 38 13, 42 7 C 35 4, 27 8, 20 13 Z"/>
+      <path class="ink-petal" fill="url(#petalMini)" stroke-width="1.1" d="M 11 16 C 4 10, 0 2, 5 -8 C 11 -3, 13 6, 14 14 Z"/>
+      <path class="ink-petal" fill="url(#petalMini)" stroke-width="1.1" d="M 19 16 C 26 10, 30 2, 25 -8 C 19 -3, 17 6, 16 14 Z"/>
+      <path class="ink-petal" fill="url(#petalMini)" stroke-width="1.1" d="M 12 15 C 10 7, 12 -2, 15 -14 C 18 -2, 20 7, 18 15 Z"/>
+      <!-- Yellow core -->
+      <circle cx="15" cy="11" r="2.8" fill="#fbc02d" stroke="#b78103" stroke-width="0.7"/>
+    </g>
+  </g>
+
+  <!-- 8. THE MAIN BLOOMING PINK LOTUS (Centered proudly on the water plane) -->
+  <g transform="translate(235, 118)">
+    <g class="anim-drift" filter="url(#pencil-rough)">
+      <!-- Soft water line beneath petals -->
+      <path d="M 12 91 C 24 95, 52 95, 64 91" class="ripple-fine" stroke-width="0.9"/>
+
+      <!-- ================= LAYER 1: BACK OUTER PETALS (Flared wide) ================= -->
+      <!-- Far Left Outer Petal -->
+      <path class="ink-petal" fill="url(#petalOuter)" 
+            d="M 32 82 C 14 78, -12 68, -28 50 C -22 40, -2 44, 20 62 Z"/>
+      <path class="crease-line" d="M 28 75 C 6 62, -10 54, -25 48"/>
+      <path class="ink-echo" d="M 30 80 C 12 76, -10 66, -26 49"/>
+
+      <!-- Far Right Outer Petal -->
+      <path class="ink-petal" fill="url(#petalOuter)" 
+            d="M 44 82 C 62 78, 88 68, 104 50 C 98 40, 78 44, 56 62 Z"/>
+      <path class="crease-line" d="M 48 75 C 70 62, 86 54, 101 48"/>
+      <path class="ink-echo" d="M 46 80 C 64 76, 86 66, 102 49"/>
+
+      <!-- Back Left High Petal -->
+      <path class="ink-petal" fill="url(#petalOuter)" 
+            d="M 33 78 C 17 62, 1 35, -2 12 C 11 15, 25 35, 36 64 Z"/>
+      <path class="crease-line" d="M 32 68 C 18 48, 7 30, -1 13"/>
+      <path class="ink-echo" d="M 31 76 C 15 60, 2 35, -1 13"/>
+
+      <!-- Back Right High Petal -->
+      <path class="ink-petal" fill="url(#petalOuter)" 
+            d="M 43 78 C 59 62, 75 35, 78 12 C 65 15, 51 35, 40 64 Z"/>
+      <path class="crease-line" d="M 44 68 C 58 48, 69 30, 77 13"/>
+      <path class="ink-echo" d="M 45 76 C 61 60, 74 35, 77 13"/>
+
+      <!-- Tall Central Back Petal -->
+      <path class="ink-petal" fill="url(#petalOuter)" 
+            d="M 34 72 C 30 46, 31 22, 38 0 C 45 22, 46 46, 42 72 Z"/>
+      <path class="crease-line" d="M 38 70 L 38 2"/>
+      <path class="ink-echo" d="M 35 70 C 31 45, 32 22, 38 2"/>
+
+      <!-- ================= LAYER 2: MID SPREADING PETALS ================= -->
+      <!-- Mid Lower Left Petal -->
+      <path class="ink-petal" fill="url(#petalMid)" 
+            d="M 33 84 C 16 81, -4 76, -14 64 C -6 54, 14 58, 34 74 Z"/>
+      <path class="crease-line" d="M 30 80 C 14 74, 0 70, -12 64"/>
+
+      <!-- Mid Lower Right Petal -->
+      <path class="ink-petal" fill="url(#petalMid)" 
+            d="M 43 84 C 60 81, 80 76, 90 64 C 82 54, 62 58, 42 74 Z"/>
+      <path class="crease-line" d="M 46 80 C 62 74, 76 70, 88 64"/>
+
+      <!-- Mid Left Upright Petal -->
+      <path class="ink-petal" fill="url(#petalMid)" 
+            d="M 32 82 C 18 64, 8 38, 13 18 C 23 25, 34 48, 38 76 Z"/>
+      <path class="crease-line" d="M 33 76 C 23 55, 16 36, 14 20"/>
+      <path class="ink-echo" d="M 30 80 C 16 63, 9 38, 14 19"/>
+
+      <!-- Mid Right Upright Petal -->
+      <path class="ink-petal" fill="url(#petalMid)" 
+            d="M 44 82 C 58 64, 68 38, 63 18 C 53 25, 42 48, 38 76 Z"/>
+      <path class="crease-line" d="M 43 76 C 53 55, 60 36, 62 20"/>
+      <path class="ink-echo" d="M 46 80 C 60 63, 67 38, 62 19"/>
+
+      <!-- Center Upright Cup Petal -->
+      <path class="ink-petal" fill="url(#petalMid)" 
+            d="M 32 80 C 27 58, 29 32, 38 10 C 47 32, 49 58, 44 80 Z"/>
+      <path class="crease-line" d="M 38 78 L 38 12"/>
+      <path class="ink-echo" d="M 33 77 C 29 57, 30 32, 38 11"/>
+
+      <!-- ================= LAYER 3: INNER PETALS (Curling inward) ================= -->
+      <!-- Inner Left Cupped Petal -->
+      <path class="ink-petal" fill="url(#petalInner)" 
+            d="M 33 86 C 25 73, 21 50, 28 30 C 35 39, 40 56, 39 82 Z"/>
+      <path class="crease-line" d="M 34 80 C 29 65, 26 48, 29 32"/>
+
+      <!-- Inner Right Cupped Petal -->
+      <path class="ink-petal" fill="url(#petalInner)" 
+            d="M 43 86 C 51 73, 55 50, 48 30 C 41 39, 36 56, 37 82 Z"/>
+      <path class="crease-line" d="M 42 80 C 47 65, 50 48, 47 32"/>
+
+      <!-- Front Low Cupping Petal -->
+      <path class="ink-petal" fill="url(#petalInner)" 
+            d="M 27 87 C 20 79, 18 67, 26 60 C 33 69, 43 69, 50 60 C 58 67, 56 79, 49 87 C 42 91, 35 91, 27 87 Z"/>
+      <path class="crease-line" d="M 38 88 L 38 65"/>
+
+      <!-- ================= CENTER: GOLDEN SEED CARPEL & STAMENS ================= -->
+      <g class="lotus-heart" transform="translate(38, 62)">
+        <!-- Radiating Stamens -->
+        <path class="stamen-line" d="M -9 5 C -11 0, -14 -4, -13 -9"/>
+        <circle class="anther-dot" cx="-13" cy="-9" r="1.4"/>
+
+        <path class="stamen-line" d="M -6 4 C -7 -2, -9 -6, -7 -11"/>
+        <circle class="anther-dot" cx="-7" cy="-11" r="1.4"/>
+
+        <path class="stamen-line" d="M -2 2 C -2 -3, -3 -9, -1 -13"/>
+        <circle class="anther-dot" cx="-1" cy="-13" r="1.4"/>
+
+        <path class="stamen-line" d="M 2 2 C 2 -3, 3 -9, 1 -13"/>
+        <circle class="anther-dot" cx="1" cy="-13" r="1.4"/>
+
+        <path class="stamen-line" d="M 6 4 C 7 -2, 9 -6, 7 -11"/>
+        <circle class="anther-dot" cx="7" cy="-11" r="1.4"/>
+
+        <path class="stamen-line" d="M 9 5 C 11 0, 14 -4, 13 -9"/>
+        <circle class="anther-dot" cx="13" cy="-9" r="1.4"/>
+
+        <!-- Golden seed carpel -->
+        <ellipse cx="0" cy="0" rx="9" ry="5.2" fill="url(#lotusCarpel)" stroke="#9e6600" stroke-width="0.9"/>
+        
+        <!-- Stigma pips / seeds -->
+        <circle cx="-5" cy="-1.2" r="0.9" fill="#6d4400"/>
+        <circle cx="-2" cy="-2.5" r="0.9" fill="#6d4400"/>
+        <circle cx="2" cy="-2.5" r="0.9" fill="#6d4400"/>
+        <circle cx="5" cy="-1.2" r="0.9" fill="#6d4400"/>
+        <circle cx="-3" cy="1.2" r="0.9" fill="#6d4400"/>
+        <circle cx="0" cy="0.8" r="1.0" fill="#6d4400"/>
+        <circle cx="3" cy="1.2" r="0.9" fill="#6d4400"/>
+      </g>
+
+      <!-- Frontmost Petal Lip -->
+      <path class="ink-petal" fill="url(#petalInner)" 
+            d="M 32 90 C 29 82, 31 74, 38 70 C 45 74, 47 82, 44 90 C 40 92, 36 92, 32 90 Z"/>
+      <path class="crease-line" d="M 38 90 L 38 72"/>
+    </g>
+  </g>
+</svg>

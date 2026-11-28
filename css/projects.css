@@ -2,8 +2,10 @@
    Projects Atelier Theme: Architectural Warm Lime Plaster Wall & Stucco Relief
    ========================================================================== */
 html.projects-atelier {
-    background-color: #ede4db !important;
-    background-image: url('../assets/projects-bg-texture.webp') !important;
+    background-color: #f2ebe3 !important;
+    background-image:
+        linear-gradient(rgba(255, 250, 243, 0.22), rgba(255, 250, 243, 0.22)),
+        url('../assets/projects-bg-texture.webp') !important;
     background-position: right center !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
@@ -63,19 +65,118 @@ html.projects-atelier .projects-footer p {
     user-select: none;
 }
 
-/* Bottom-Left Pink Rose & Draped Linen Cloth (Archived) */
-.page-projects .atelier-flower {
+/* Bottom-Left Hand-Painted Lotus Study (watercolor + graphite pencil on paper).
+   The photographed page is keyed to a transparent cut-out so the washes sit
+   directly on the plaster wall, with the pale blue pond water pooling beneath.
+   A very slow breeze sways the drawing, while faint rings and a single drop
+   keep the pond alive without pulling attention from the projects. */
+.page-projects .atelier-lotus-wrap {
     position: fixed;
-    left: 0;
-    bottom: 0;
-    width: min(clamp(200px, 20vw, 300px), 42vh);
-    aspect-ratio: 500 / 497;
+    left: max(18px, calc(50vw - 483px - clamp(250px, 28vw, 390px) - 18px));
+    bottom: 10px;
+    width: min(clamp(250px, 28vw, 390px), 42vh);
+    aspect-ratio: 840 / 532;
     z-index: 0;
-    background: url('../assets/projects-flower.webp') left bottom / contain no-repeat;
+    pointer-events: auto;
+    cursor: default;
+    transform-origin: 50% 92%;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.page-projects .atelier-lotus-wrap:hover {
+    transform: scale(1.012);
+}
+
+.page-projects .lotus-art {
+    position: absolute;
+    inset: 0;
+    background: url('../assets/projects-lotus-watercolor.webp') center / contain no-repeat;
+    transform-origin: 50% 88%;
+    animation: lotusBreeze 12s ease-in-out infinite;
+    will-change: transform;
+}
+
+.page-projects .lotus-motion {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
     pointer-events: none;
-    filter: drop-shadow(0 12px 28px rgba(85, 55, 45, 0.18));
-    opacity: 0.98;
-    transition: opacity 0.3s ease;
+}
+
+.page-projects .lotus-ripple-ring {
+    stroke-width: 0.85;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lotusRipple 8.5s ease-out infinite;
+}
+
+.page-projects .lotus-drop-dot {
+    fill: #7fa8b6;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lotusDrop 11s ease-in infinite;
+}
+
+.page-projects .lotus-drop-ring {
+    fill: none;
+    stroke: #7f9aa6;
+    stroke-width: 0.8;
+    vector-effect: non-scaling-stroke;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lotusDropRing 11s ease-out infinite;
+}
+
+@keyframes lotusBreeze {
+    0%, 100% { transform: rotate(-0.35deg) translateY(0.2px); }
+    28% { transform: rotate(0.30deg) translateY(-1.4px); }
+    55% { transform: rotate(-0.10deg) translateY(0.1px); }
+    78% { transform: rotate(0.42deg) translateY(-1.8px); }
+}
+
+@keyframes lotusRipple {
+    0% { transform: scale(0.55); opacity: 0; }
+    14% { opacity: 0.26; }
+    60% { opacity: 0.14; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes lotusDrop {
+    0%, 58% { opacity: 0; transform: translateY(-88px) scale(0.85); }
+    60% { opacity: 0.50; }
+    70% { opacity: 0.58; transform: translateY(-3px) scale(1); }
+    72% { opacity: 0.18; transform: translateY(0) scale(1.05); }
+    75%, 100% { opacity: 0; transform: translateY(0) scale(0.6); }
+}
+
+@keyframes lotusDropRing {
+    0%, 70.5% { opacity: 0; transform: scale(0.35); }
+    74% { opacity: 0.34; }
+    100% { opacity: 0; transform: scale(1.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-projects .lotus-art,
+    .page-projects .lotus-ripple-ring,
+    .page-projects .lotus-drop-dot,
+    .page-projects .lotus-drop-ring {
+        animation: none;
+    }
+    .page-projects .lotus-ripple-ring,
+    .page-projects .lotus-drop-dot,
+    .page-projects .lotus-drop-ring {
+        opacity: 0;
+    }
+    .page-projects .atelier-lotus-wrap:hover {
+        transform: none;
+    }
 }
 
 /* Bottom-Right Cute Hand-Drawn Sunflower (Looking Left Towards Cards) */
@@ -148,7 +249,7 @@ html.projects-atelier .projects-footer p {
         rgba(208, 182, 158, 0.30) 36%,
         rgba(228, 210, 194, 0.14) 62%,
         transparent 82%);
-    opacity: 0.88;
+    opacity: 0.74;
 }
 
 /* 3. Mid-Right Aura: soft sunlit caramel wash behind the project cards transition */
@@ -179,6 +280,21 @@ html.projects-atelier .projects-footer p {
     opacity: 0.82;
 }
 
+/* 5. Lotus Water Aura: soft tranquil blue watercolor wash directly beneath the pond ripples */
+.page-projects .aura-lotus-water {
+    bottom: -30px;
+    left: clamp(-40px, -2vw, 30px);
+    width: min(420px, 34vw);
+    height: min(300px, 26vw);
+    background: radial-gradient(ellipse at 46% 58%,
+        rgba(255, 253, 249, 0.55) 0%,
+        rgba(240, 247, 246, 0.30) 40%,
+        rgba(214, 233, 237, 0.12) 66%,
+        transparent 84%);
+    opacity: 0.92;
+    mix-blend-mode: normal;
+}
+
 /* ── Keepsake Heart Fingerprint Stamp (Artistic Wall Imprint) ── */
 .page-projects .atelier-heart-stamp {
     position: fixed;
@@ -196,10 +312,19 @@ html.projects-atelier .projects-footer p {
     transition: opacity 0.3s ease;
 }
 
+@media (max-width: 1439px) {
+    .page-projects .atelier-lotus-wrap {
+        left: max(10px, calc(50vw - 483px - clamp(230px, 22vw, 285px) - 12px));
+        width: min(clamp(230px, 22vw, 285px), 36vh);
+        bottom: 6px;
+    }
+}
+
 @media (max-width: 1199px) {
-    .page-projects .atelier-flower {
-        width: min(clamp(160px, 18vw, 240px), 34vh);
-        left: 0;
+    .page-projects .atelier-lotus-wrap {
+        width: min(clamp(190px, 23vw, 250px), 30vh);
+        left: 8px;
+        bottom: 4px;
     }
     .page-projects .atelier-sunflower {
         width: min(clamp(130px, 15vw, 180px), 28vh);
@@ -207,6 +332,11 @@ html.projects-atelier .projects-footer p {
         right: 12px;
         bottom: 0;
         opacity: 0.90;
+    }
+    .page-projects .aura-lotus-water {
+        width: 38vw;
+        height: 28vw;
+        left: -10vw;
     }
     .page-projects .aura-top-left {
         width: 44vw;
@@ -223,10 +353,10 @@ html.projects-atelier .projects-footer p {
 }
 
 @media (max-width: 767px) {
-    .page-projects .atelier-flower {
-        width: min(clamp(130px, 32vw, 190px), 25vh);
-        left: 0;
-        bottom: 0;
+    .page-projects .atelier-lotus-wrap {
+        width: min(clamp(140px, 38vw, 190px), 22vh);
+        left: 4px;
+        bottom: 4px;
         opacity: 0.92;
     }
     .page-projects .atelier-sunflower {
@@ -235,6 +365,11 @@ html.projects-atelier .projects-footer p {
         right: 8px;
         bottom: 0;
         opacity: 0.80;
+    }
+    .page-projects .aura-lotus-water {
+        width: 55vw;
+        height: 35vw;
+        left: -15vw;
     }
     .page-projects .atelier-aura {
         filter: blur(45px);
@@ -317,7 +452,11 @@ html.projects-atelier .projects-footer p {
     overflow: hidden;
     margin-bottom: 24px;
     box-shadow: 0 16px 45px rgba(120, 105, 95, 0.08);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 
 .page-projects .showcase-card:not(:last-of-type) {
@@ -325,7 +464,7 @@ html.projects-atelier .projects-footer p {
 }
 
 .page-projects .showcase-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-4px) translateZ(0);
     box-shadow: 0 24px 55px rgba(120, 105, 95, 0.14);
 }
 
@@ -418,7 +557,7 @@ html.projects-atelier .projects-footer p {
 .carousel-btn {
     position: absolute;
     top: 50%;
-    transform: translateY(-50%);
+    transform: translateY(-50%) translateZ(0);
     width: 48px;
     height: 48px;
     border-radius: 50%;
@@ -429,7 +568,9 @@ html.projects-atelier .projects-footer p {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease, border-color 0.2s ease;
+    will-change: transform;
+    backface-visibility: hidden;
     z-index: 10;
     backdrop-filter: blur(8px);
 }
@@ -437,7 +578,7 @@ html.projects-atelier .projects-footer p {
 .carousel-btn:hover:not(:disabled) {
     background: rgba(255, 255, 255, 0.2);
     border-color: rgba(255, 255, 255, 0.4);
-    transform: translateY(-50%) scale(1.05);
+    transform: translateY(-50%) scale(1.05) translateZ(0);
 }
 
 .carousel-btn:disabled {
@@ -650,7 +791,13 @@ html.projects-atelier .projects-footer p {
     /* High enough for 412x917 ratio */
     border-radius: 14px;
     overflow: hidden;
-    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.42s ease,
+                filter 0.42s ease;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     background: #fff;
     opacity: 0;
@@ -727,7 +874,10 @@ html.projects-atelier .projects-footer p {
     font-size: 1.1rem;
     padding: 0;
     line-height: 1;
-    transition: all 0.3s ease cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(-50%) translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 
 }
 
@@ -735,7 +885,7 @@ html.projects-atelier .projects-footer p {
     background: rgba(255, 255, 255, 0.2);
     border-color: rgba(255, 255, 255, 0.4);
     color: #ffffff;
-    transform: translateY(-50%) scale(1.1);
+    transform: translateY(-50%) scale(1.1) translateZ(0);
 }
 
 .wg-nav-btn:disabled {
@@ -804,10 +954,13 @@ html.projects-atelier .projects-footer p {
     display: flex;
     flex-direction: column;
     /* In resting state, translate down so only the 64px header-row is visible */
-    transform: translateY(calc(100% - 64px));
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                background 0.3s ease,
-                box-shadow 0.35s ease;
+    transform: translate3d(0, calc(100% - 64px), 0);
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                background 0.28s ease,
+                box-shadow 0.32s ease;
     box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.28);
     cursor: default;
 }
@@ -816,7 +969,7 @@ html.projects-atelier .projects-footer p {
 .page-projects .showcase-drawer:hover,
 .page-projects .showcase-drawer:focus-within,
 .page-projects .showcase-drawer.is-expanded {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
     background: rgba(14, 21, 26, 0.97);
     box-shadow: 0 -16px 42px rgba(0, 0, 0, 0.6);
 }
@@ -837,15 +990,18 @@ html.projects-atelier .projects-footer p {
     flex-direction: column;
     gap: 14px;
     opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 0.32s ease 0.06s, transform 0.32s ease 0.06s;
+    transform: translate3d(0, 8px, 0);
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: opacity 0.28s ease 0.04s, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.04s;
 }
 
 .page-projects .showcase-drawer:hover .showcase-drawer-body,
 .page-projects .showcase-drawer:focus-within .showcase-drawer-body,
 .page-projects .showcase-drawer.is-expanded .showcase-drawer-body {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
 }
 
 .showcase-drawer-desc {
@@ -953,7 +1109,9 @@ html.projects-atelier .projects-footer p {
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
-    transition: all 0.22s ease;
+    will-change: transform;
+    backface-visibility: hidden;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     flex-shrink: 0;
     box-sizing: border-box;
 }
@@ -1073,7 +1231,9 @@ html.projects-atelier .projects-footer p {
     font-weight: 500;
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+    backface-visibility: hidden;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
     outline: none;
     user-select: none;
     -webkit-user-select: none;
@@ -1195,7 +1355,7 @@ html.projects-atelier .projects-footer p {
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .video-modal-ext:hover {
@@ -1214,7 +1374,9 @@ html.projects-atelier .projects-footer p {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    will-change: transform;
+    backface-visibility: hidden;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .video-modal-close:hover {

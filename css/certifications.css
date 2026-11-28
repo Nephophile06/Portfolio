@@ -427,7 +427,7 @@ html.certifications-garden .personal-navbar,
 
 .cert-row {
     border-bottom: 1px solid var(--border-color);
-    transition: all 0.3s ease;
+    transition: background-color 0.22s ease, border-color 0.22s ease;
     width: 100%;
 }
 
@@ -453,14 +453,14 @@ html.certifications-garden .personal-navbar,
     font-size: clamp(1rem, 2.2vw, 1.2rem);
     font-weight: 600;
     color: var(--text-primary);
-    transition: transform 0.3s ease;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s ease;
     overflow-wrap: break-word;
 }
 
 .row-arrow {
     font-size: 1.2rem;
     color: var(--text-muted);
-    transition: transform 0.3s ease;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s ease;
     flex-shrink: 0;
 }
 
@@ -469,7 +469,8 @@ html.certifications-garden .personal-navbar,
     max-height: 0;
     overflow: hidden;
     opacity: 0;
-    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    will-change: max-height, opacity;
+    transition: max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
     width: 100%;
 }
 
@@ -1462,7 +1463,9 @@ html.certifications-garden .personal-navbar,
             font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.25s ease;
+            will-change: transform;
+            backface-visibility: hidden;
+            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
             box-shadow: 0 2px 5px rgba(18, 48, 36, 0.06);
         }
 
@@ -2064,7 +2067,9 @@ html.certifications-garden .personal-navbar,
     border-radius: 14px;
     background: rgba(13, 95, 70, 0.08);
     border: 1px solid rgba(13, 95, 70, 0.2);
-    transition: all 0.2s ease;
+    will-change: transform;
+    backface-visibility: hidden;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .studio-verify-btn:hover,
@@ -2155,7 +2160,10 @@ html.certifications-garden .personal-navbar,
     z-index: 14;
     user-select: none;
     filter: drop-shadow(0 10px 20px rgba(14, 34, 24, 0.28));
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.35, 1), filter 0.35s ease;
     cursor: pointer;
     pointer-events: auto;
 }
