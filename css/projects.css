@@ -782,13 +782,14 @@ html.projects-atelier .projects-footer p {
 }
 
 /* ── Expanding Showcase Info Drawer (Hover-to-Rise) ── */
+.page-projects #showcase-auth,
 .page-projects #showcase-1 {
     position: relative;
     overflow: hidden;
     padding-bottom: 64px; /* Reserves in-flow space for the resting bottom bar */
 }
 
-.page-projects #showcase-1 .showcase-drawer {
+.page-projects .showcase-drawer {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -812,9 +813,9 @@ html.projects-atelier .projects-footer p {
 }
 
 /* Hover over the bottom bar (or focus/expanded) slides the drawer upward */
-.page-projects #showcase-1 .showcase-drawer:hover,
-.page-projects #showcase-1 .showcase-drawer:focus-within,
-.page-projects #showcase-1 .showcase-drawer.is-expanded {
+.page-projects .showcase-drawer:hover,
+.page-projects .showcase-drawer:focus-within,
+.page-projects .showcase-drawer.is-expanded {
     transform: translateY(0);
     background: rgba(14, 21, 26, 0.97);
     box-shadow: 0 -16px 42px rgba(0, 0, 0, 0.6);
@@ -840,9 +841,9 @@ html.projects-atelier .projects-footer p {
     transition: opacity 0.32s ease 0.06s, transform 0.32s ease 0.06s;
 }
 
-.page-projects #showcase-1 .showcase-drawer:hover .showcase-drawer-body,
-.page-projects #showcase-1 .showcase-drawer:focus-within .showcase-drawer-body,
-.page-projects #showcase-1 .showcase-drawer.is-expanded .showcase-drawer-body {
+.page-projects .showcase-drawer:hover .showcase-drawer-body,
+.page-projects .showcase-drawer:focus-within .showcase-drawer-body,
+.page-projects .showcase-drawer.is-expanded .showcase-drawer-body {
     opacity: 1;
     transform: translateY(0);
 }
@@ -1430,11 +1431,12 @@ html.projects-atelier .projects-footer p {
         padding: 14px 18px;
     }
 
+    .page-projects #showcase-auth,
     .page-projects #showcase-1 {
         padding-bottom: 76px;
     }
 
-    .page-projects #showcase-1 .showcase-drawer {
+    .page-projects .showcase-drawer {
         transform: translateY(calc(100% - 76px));
     }
 

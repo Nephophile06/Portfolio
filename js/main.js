@@ -369,64 +369,63 @@ function filterPostalCerts(category, btn) {
     });
 })();
 
-// ── Sketchify Custom Video Facade (Click-to-Play) ──
+// ── Showcase Video Facades (Click-to-Play) & Mobile Drawer Handlers ──
 (function () {
-    const facade = document.getElementById('sketchifyFacade');
-    const iframe = document.getElementById('sketchifyIframe');
-    if (!facade || !iframe) return;
+    document.querySelectorAll('.showcase-card').forEach((card) => {
+        const facade = card.querySelector('.video-facade');
+        const iframe = card.querySelector('.showcase-video-iframe');
+        if (facade && iframe) {
+            function play() {
+                const dataSrc = iframe.getAttribute('data-src');
+                if (dataSrc && (!iframe.src || iframe.src === 'about:blank' || iframe.src === window.location.href)) {
+                    iframe.src = dataSrc;
+                }
+                facade.classList.add('is-playing');
+            }
 
-    function play() {
-        const dataSrc = iframe.getAttribute('data-src');
-        if (dataSrc && (!iframe.src || iframe.src === 'about:blank' || iframe.src === window.location.href)) {
-            iframe.src = dataSrc;
-        }
-        facade.classList.add('is-playing');
-    }
-
-    facade.addEventListener('click', play);
-    facade.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            play();
-        }
-    });
-
-    const showcase1 = document.getElementById('showcase-1');
-    if (showcase1) {
-        const badge = showcase1.querySelector('.showcase-badge');
-        if (badge) {
-            badge.style.cursor = 'pointer';
-            badge.addEventListener('click', (e) => {
-                e.stopPropagation();
-                play();
-            });
-            badge.addEventListener('keydown', (e) => {
+            facade.addEventListener('click', play);
+            facade.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    e.stopPropagation();
                     play();
                 }
             });
+
+            const badge = card.querySelector('.showcase-badge');
+            if (badge) {
+                badge.style.cursor = 'pointer';
+                badge.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    play();
+                });
+                badge.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        play();
+                    }
+                });
+            }
         }
-        const repoLink = showcase1.querySelector('.drawer-github-link');
+
+        const repoLink = card.querySelector('.drawer-github-link');
         if (repoLink) {
             repoLink.addEventListener('click', (e) => {
                 e.stopPropagation();
             });
         }
-    }
 
-    // Drawer click-to-toggle for mobile/touch
-    const drawer = document.getElementById('sketchifyDrawer');
-    if (drawer) {
-        drawer.addEventListener('click', (e) => {
-            if (e.target.closest('.showcase-actions') || e.target.closest('.showcase-badge') || e.target.closest('.drawer-github-link') || e.target.closest('a') || e.target.closest('button')) {
-                return;
-            }
-            if (window.innerWidth <= 768) {
-                drawer.classList.toggle('is-expanded');
-            }
-        });
-    }
+        const drawer = card.querySelector('.showcase-drawer');
+        if (drawer) {
+            drawer.addEventListener('click', (e) => {
+                if (e.target.closest('.showcase-actions') || e.target.closest('.showcase-badge') || e.target.closest('.drawer-github-link') || e.target.closest('a') || e.target.closest('button')) {
+                    return;
+                }
+                if (window.innerWidth <= 768) {
+                    drawer.classList.toggle('is-expanded');
+                }
+            });
+        }
+    });
 })();
 
