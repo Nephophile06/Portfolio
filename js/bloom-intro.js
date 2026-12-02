@@ -1,4 +1,4 @@
-// Bloom intro — homepage gateway only. No dependencies.
+// Voyage intro — homepage gateway only. No dependencies.
 // The overlay is displayed by the <html> class set inline in index.html,
 // so it never blocks the page when JS is unavailable or the session is done.
 (() => {
@@ -23,10 +23,7 @@
     // One Tab reaches the button; Enter/Space/click anywhere also enter.
     intro.focus({ preventScroll: true });
 
-    // Warm the petal bitmaps so the release starts without a decode hitch.
-    document.querySelectorAll('.bloom-petal, .bloom-focus img').forEach(img => {
-        if (typeof img.decode === 'function') img.decode().catch(() => {});
-    });
+    // The painting is inline SVG, so there is nothing to decode or preload.
 
     let leaving = false;
 
@@ -43,7 +40,9 @@
         leaving = true;
         try { sessionStorage.setItem('anika:bloom-seen', '1'); } catch { /* private mode */ }
         intro.classList.add('is-leaving');
-        setTimeout(finish, reduceMotion.matches ? 360 : 2150);
+        // 2.65s of dolly, then a 1.35s veil dissolve. Reduced motion gets one
+        // quiet 0.8s crossfade instead.
+        setTimeout(finish, reduceMotion.matches ? 900 : 4050);
     };
 
     button.addEventListener('click', enter);
