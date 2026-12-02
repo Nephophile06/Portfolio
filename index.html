@@ -37,6 +37,19 @@
     <link rel="stylesheet" href="css/projects.css">
     <link rel="stylesheet" href="css/notebook.css">
     <link rel="stylesheet" href="css/creative-canvas.css">
+    <link rel="stylesheet" href="css/bloom-intro.css">
+    <script>
+        // Decide about the hydrangea gate before the first paint.
+        // ?intro (or ?intro=1) replays it for a demo; otherwise once per session.
+        (function () {
+            var doc = document.documentElement;
+            var force = /[?&]intro(?:=1)?(?:&|$)/.test(location.search);
+            var seen = false;
+            try { seen = sessionStorage.getItem('anika:bloom-seen') === '1'; } catch (e) { /* private mode */ }
+            if (seen && !force) doc.classList.add('bloom-skip');
+            else doc.classList.add('bloom-open');
+        })();
+    </script>
     <link rel="icon"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='4' width='22' height='24' rx='2' fill='%23f3f7fb' stroke='%23486783' stroke-width='2'/%3E%3Cpath d='M11 11h11M11 16h8M11 21h10' stroke='%23486783' stroke-width='2'/%3E%3C/svg%3E">
 
@@ -47,6 +60,69 @@
 </head>
 
 <body>
+
+    <!-- Bloom gate: one press of the hydrangea zooms through to the homepage. -->
+    <div class="bloom-intro" id="bloomIntro" role="dialog" aria-modal="true"
+        aria-label="A little world by Anika — step inside" tabindex="-1">
+        <div class="bloom-sky" aria-hidden="true">
+            <span class="bloom-cloud bloom-cloud--a"></span>
+            <span class="bloom-cloud bloom-cloud--b"></span>
+            <span class="bloom-cloud bloom-cloud--c"></span>
+        </div>
+        <button class="bloom-enter" type="button" aria-label="Step inside the portfolio">
+            <span class="bloom-scene">
+                <span class="bloom-eyebrow">A little world by Anika</span>
+                <span class="bloom-stage">
+                    <span class="bloom-float">
+                        <img src="assets/intro-hydrangea.webp" width="741" height="794" alt=""
+                            fetchpriority="high" decoding="async">
+                    </span>
+                    <span class="bloom-halo" aria-hidden="true"></span>
+                    <span class="bloom-petals" aria-hidden="true">
+                        <img class="bloom-petal" src="assets/intro-petal-01.webp" width="241" height="272" alt=""
+                            decoding="async" style="--sx:-46px;--sy:-10px;--sr:-16deg;--mx:-24vw;--my:-28vh;--mr:-30deg;--dx:-44vw;--dy:-38vh;--rot:-85deg;--sc:1.15;--dur:2.6s;--delay:.02s">
+                        <img class="bloom-petal" src="assets/intro-petal-02.webp" width="251" height="263" alt=""
+                            decoding="async" style="--sx:50px;--sy:-40px;--sr:26deg;--mx:32vw;--my:-14vh;--mr:26deg;--dx:47vw;--dy:-36vh;--rot:70deg;--sc:1.3;--dur:2.5s;--delay:.05s">
+                        <img class="bloom-petal" src="assets/intro-petal-03.webp" width="257" height="268" alt=""
+                            decoding="async" style="--sx:-18px;--sy:-62px;--sr:-4deg;--mx:-10vw;--my:-16vh;--mr:12deg;--dx:-2vw;--dy:-46vh;--rot:55deg;--sc:.95;--dur:2.7s;--delay:.1s">
+                        <img class="bloom-petal" src="assets/intro-petal-04.webp" width="221" height="264" alt=""
+                            decoding="async" style="--sx:30px;--sy:36px;--sr:40deg;--mx:16vw;--my:22vh;--mr:50deg;--dx:44vw;--dy:18vh;--rot:95deg;--sc:1.35;--dur:2.5s;--delay:.03s">
+                        <img class="bloom-petal" src="assets/intro-petal-05.webp" width="199" height="208" alt=""
+                            decoding="async" style="--sx:-52px;--sy:34px;--sr:-38deg;--mx:-32vw;--my:2vh;--mr:-20deg;--dx:-50vw;--dy:16vh;--rot:-70deg;--sc:1.05;--dur:2.55s;--delay:.08s">
+                        <img class="bloom-petal" src="assets/intro-petal-07.webp" width="245" height="264" alt=""
+                            decoding="async" style="--sx:-36px;--sy:-48px;--sr:-54deg;--mx:-34vw;--my:6vh;--mr:10deg;--dx:-28vw;--dy:34vh;--rot:84deg;--sc:1.2;--dur:2.6s;--delay:.12s">
+                        <img class="bloom-petal" src="assets/intro-petal-09.webp" width="197" height="253" alt=""
+                            decoding="async" style="--sx:-6px;--sy:-18px;--sr:6deg;--mx:2vw;--my:-30vh;--mr:20deg;--dx:12vw;--dy:-44vh;--rot:46deg;--sc:1.05;--dur:2.55s;--delay:.04s">
+                        <img class="bloom-petal" src="assets/intro-petal-10.webp" width="248" height="264" alt=""
+                            decoding="async" style="--sx:36px;--sy:-52px;--sr:30deg;--mx:14vw;--my:-26vh;--mr:8deg;--dx:-16vw;--dy:-38vh;--rot:60deg;--sc:1.05;--dur:2.7s;--delay:.16s">
+                        <img class="bloom-petal" src="assets/intro-petal-12.webp" width="249" height="260" alt=""
+                            decoding="async" style="--sx:-16px;--sy:6px;--sr:-70deg;--mx:20vw;--my:18vh;--mr:-20deg;--dx:32vw;--dy:30vh;--rot:25deg;--sc:1.05;--dur:2.6s;--delay:.2s">
+                        <img class="bloom-petal" src="assets/intro-petal-01.webp" width="241" height="272" alt=""
+                            decoding="async" style="--sx:66px;--sy:-20px;--sr:12deg;--mx:38vw;--my:10vh;--mr:30deg;--dx:44vw;--dy:36vh;--rot:65deg;--sc:.8;--dur:2.8s;--delay:.18s;--peak:.85">
+                        <img class="bloom-petal" src="assets/intro-petal-06.webp" width="237" height="260" alt=""
+                            decoding="async" style="--sx:-30px;--sy:-30px;--sr:-20deg;--mx:-26vw;--my:-22vh;--mr:-10deg;--dx:-36vw;--dy:-44vh;--rot:-40deg;--sc:.7;--dur:2.7s;--delay:.22s;--peak:.8">
+                        <img class="bloom-petal" src="assets/intro-petal-10.webp" width="248" height="264" alt=""
+                            decoding="async" style="--sx:-40px;--sy:48px;--sr:26deg;--mx:-14vw;--my:30vh;--mr:20deg;--dx:-12vw;--dy:46vh;--rot:58deg;--sc:.75;--dur:2.8s;--delay:.24s;--peak:.85">
+                        <img class="bloom-petal" src="assets/intro-petal-03.webp" width="257" height="268" alt=""
+                            decoding="async" style="--sx:6px;--sy:-8px;--sr:50deg;--mx:26vw;--my:4vh;--mr:40deg;--dx:34vw;--dy:-16vh;--rot:30deg;--sc:.65;--dur:2.65s;--delay:.2s;--peak:.8">
+                    </span>
+                    <span class="bloom-focus" aria-hidden="true">
+                        <img src="assets/intro-hero-petal.webp" width="933" height="905" alt="" decoding="async">
+                    </span>
+                    <span class="bloom-petals bloom-petals--front" aria-hidden="true">
+                        <img class="bloom-petal" src="assets/intro-petal-06.webp" width="237" height="260" alt=""
+                            decoding="async" style="--sx:8px;--sy:56px;--sr:10deg;--mx:16vw;--my:26vh;--mr:32deg;--dx:24vw;--dy:45vh;--rot:72deg;--sc:1.5;--dur:2.75s;--delay:.14s">
+                        <img class="bloom-petal" src="assets/intro-petal-08.webp" width="210" height="255" alt=""
+                            decoding="async" style="--sx:58px;--sy:12px;--sr:44deg;--mx:34vw;--my:-2vh;--mr:50deg;--dx:48vw;--dy:4vh;--rot:88deg;--sc:1.6;--dur:2.65s;--delay:.07s">
+                        <img class="bloom-petal" src="assets/intro-petal-11.webp" width="248" height="262" alt=""
+                            decoding="async" style="--sx:-66px;--sy:22px;--sr:-24deg;--mx:-32vw;--my:18vh;--mr:-38deg;--dx:-40vw;--dy:-4vh;--rot:-60deg;--sc:1.5;--dur:2.55s;--delay:.09s">
+                    </span>
+                </span>
+                <span class="bloom-hint"><span class="bloom-star" aria-hidden="true">✦</span>click anywhere
+                    to step inside<span class="bloom-star" aria-hidden="true">✦</span></span>
+            </span>
+        </button>
+    </div>
 
     <!-- Hand-drawn sky doodles (decorative, behind everything) -->
     <div class="sky-doodles" aria-hidden="true">
@@ -1192,6 +1268,7 @@
     <div class="mascot-bubble" id="duckBubble" aria-hidden="true">hi!</div>
     <span class="sr-only" id="duckLive" role="status" aria-live="polite" aria-atomic="true"></span>
 
+    <script src="js/bloom-intro.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/creative-canvas.js" defer></script>
 </body>
