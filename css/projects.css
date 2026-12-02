@@ -932,6 +932,7 @@ html.projects-atelier .projects-footer p {
 }
 
 /* ── Expanding Showcase Info Drawer (Hover-to-Rise) ── */
+.page-projects #showcase-bookstore,
 .page-projects #showcase-auth,
 .page-projects #showcase-1 {
     position: relative;
@@ -1593,6 +1594,7 @@ html.projects-atelier .projects-footer p {
         padding: 14px 18px;
     }
 
+    .page-projects #showcase-bookstore,
     .page-projects #showcase-auth,
     .page-projects #showcase-1 {
         padding-bottom: 76px;
