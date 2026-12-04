@@ -417,6 +417,21 @@ function filterPostalCerts(category, btn) {
 
         const drawer = card.querySelector('.showcase-drawer');
         if (drawer) {
+            const headerRow = drawer.querySelector('.showcase-header-row');
+            const syncDrawerPeek = () => {
+                if (!headerRow) return;
+                const peekHeight = Math.ceil(headerRow.getBoundingClientRect().height);
+                if (peekHeight > 0) {
+                    card.style.setProperty('--drawer-peek', `${peekHeight}px`);
+                }
+            };
+            syncDrawerPeek();
+            if (headerRow && 'ResizeObserver' in window) {
+                new ResizeObserver(syncDrawerPeek).observe(headerRow);
+            } else {
+                window.addEventListener('resize', syncDrawerPeek, { passive: true });
+            }
+
             drawer.addEventListener('click', (e) => {
                 if (e.target.closest('.showcase-actions') || e.target.closest('.showcase-badge') || e.target.closest('.drawer-github-link') || e.target.closest('a') || e.target.closest('button')) {
                     return;

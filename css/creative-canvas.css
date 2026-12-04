@@ -1221,41 +1221,13 @@ html[data-motion="off"] .sky-doodles .doodle-flyer {
     }
 
     .desk-doodle,
-    .desk-annotation {
-        display: none !important;
-    }
-
-    .desk-mascot {
-        width: 114px;
-        height: 157px;
-        bottom: 0px;
-        right: 12px;
-    }
-
+    .desk-annotation,
+    .desk-mascot,
     .mascot-bubble {
-        bottom: 185px;
-        right: 16px;
-        font-size: 0.8rem;
-        max-width: 200px;
+        display: none !important;
     }
 
     .motion-canvas {
         opacity: 0.6;
-    }
-}
-
-@media (max-width: 500px) {
-    .desk-mascot {
-        width: 96px;
-        height: 132px;
-        bottom: 0px;
-        right: 8px;
-    }
-
-    .mascot-bubble {
-        bottom: 160px;
-        right: 12px;
-        font-size: 0.76rem;
-        max-width: 184px;
     }
 }

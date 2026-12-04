@@ -937,7 +937,7 @@ html.projects-atelier .projects-footer p {
 .page-projects #showcase-1 {
     position: relative;
     overflow: hidden;
-    padding-bottom: 64px; /* Reserves in-flow space for the resting bottom bar */
+    padding-bottom: var(--drawer-peek, 64px); /* Reserves in-flow space for the resting bottom bar */
 }
 
 .page-projects .showcase-drawer {
@@ -954,8 +954,8 @@ html.projects-atelier .projects-footer p {
     padding: 0;
     display: flex;
     flex-direction: column;
-    /* In resting state, translate down so only the 64px header-row is visible */
-    transform: translate3d(0, calc(100% - 64px), 0);
+    /* In resting state, translate down so only the resting header-row is visible */
+    transform: translate3d(0, calc(100% - var(--drawer-peek, 64px)), 0);
     will-change: transform;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
@@ -1597,11 +1597,11 @@ html.projects-atelier .projects-footer p {
     .page-projects #showcase-bookstore,
     .page-projects #showcase-auth,
     .page-projects #showcase-1 {
-        padding-bottom: 76px;
+        padding-bottom: var(--drawer-peek, 118px);
     }
 
     .page-projects .showcase-drawer {
-        transform: translateY(calc(100% - 76px));
+        transform: translate3d(0, calc(100% - var(--drawer-peek, 118px)), 0);
     }
 
     .showcase-header-row {
@@ -1609,7 +1609,7 @@ html.projects-atelier .projects-footer p {
         align-items: flex-start;
         gap: 10px;
         padding: 14px 18px;
-        min-height: 76px;
+        min-height: 112px;
     }
 
     .showcase-drawer-body {

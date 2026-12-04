@@ -3,10 +3,9 @@
 // so it never blocks the page when JS is unavailable or the session is done.
 (() => {
     const root = document.documentElement;
-    if (!root.classList.contains('bloom-open')) return;
-
     const intro = document.getElementById('bloomIntro');
     const button = intro?.querySelector('.bloom-enter');
+    const replayBtn = document.getElementById('replayIntroBtn');
     if (!intro || !button) {
         root.classList.remove('bloom-open');
         return;
@@ -17,17 +16,26 @@
         .map(id => document.getElementById(id))
         .filter(Boolean);
 
-    // Keep the covered page out of the tab order and off the accessibility tree.
-    background.forEach(el => el.setAttribute('inert', ''));
-    // Focus the dialog itself (not the button) so no focus ring shows on load.
-    // One Tab reaches the button; Enter/Space/click anywhere also enter.
-    intro.focus({ preventScroll: true });
-
-    // The painting is inline SVG, so there is nothing to decode or preload.
-
     let leaving = false;
+    let leaveTimer = 0;
+
+    const activateGate = ({ focusIntro = true } = {}) => {
+        clearTimeout(leaveTimer);
+        leaving = false;
+        intro.hidden = false;
+        intro.classList.remove('is-leaving');
+        root.classList.remove('bloom-skip');
+        root.classList.add('bloom-open');
+        background.forEach(el => el.setAttribute('inert', ''));
+        if (focusIntro) {
+            // Force animation restart when replayed.
+            void intro.offsetWidth;
+            intro.focus({ preventScroll: true });
+        }
+    };
 
     const finish = () => {
+        leaving = false;
         root.classList.remove('bloom-open');
         root.classList.add('bloom-skip');
         intro.hidden = true;
@@ -40,10 +48,13 @@
         leaving = true;
         try { sessionStorage.setItem('anika:bloom-seen', '1'); } catch { /* private mode */ }
         intro.classList.add('is-leaving');
-        // 2.65s of dolly, then a 1.35s veil dissolve. Reduced motion gets one
-        // quiet 0.8s crossfade instead.
-        setTimeout(finish, reduceMotion.matches ? 900 : 4050);
+        // 2.0s dolly + 0.85s veil dissolve (~2.15s total). Reduced motion: 0.65s fade.
+        leaveTimer = setTimeout(finish, reduceMotion.matches ? 700 : 2150);
     };
+
+    if (root.classList.contains('bloom-open')) {
+        activateGate();
+    }
 
     button.addEventListener('click', enter);
     document.addEventListener('keydown', event => {
@@ -54,4 +65,11 @@
             enter();
         }
     });
+
+    if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'auto' });
+            activateGate();
+        });
+    }
 })();

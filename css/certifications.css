@@ -138,14 +138,14 @@ html.certifications-garden {
     }
 }
 
-@media (max-width: 767px) {
-
+@media (max-width: 1024px) {
     .page-certifications .garden-grass--left,
     .page-certifications .garden-grass--right {
-        width: min(48vw, 26vh);
-        opacity: 0.9;
+        display: none;
     }
+}
 
+@media (max-width: 767px) {
     .page-certifications .garden-butterfly {
         display: none;
     }
