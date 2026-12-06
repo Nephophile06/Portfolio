@@ -29,9 +29,19 @@
     <!-- Preload the existing Inter Latin font to avoid a late font-swap shift. -->
     <link rel="preload" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
         as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/certifications-garden-bg.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="assets/nasa_space_apps_cert.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="assets/certifications-polaroid.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="assets/certifications-butterfly.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="assets/sticker-astronaut.svg" as="image" type="image/svg+xml" fetchpriority="high">
+    <link rel="preload" href="assets/sticker-planet.svg" as="image" type="image/svg+xml" fetchpriority="high">
+    <link rel="preload" href="assets/certifications-grass-left.webp" as="image" type="image/webp">
+    <link rel="preload" href="assets/certifications-grass-right.webp" as="image" type="image/webp">
+    <link rel="preload" href="assets/certifications-garden-grain.webp" as="image" type="image/webp">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Allerta+Stencil&family=Oxanium:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Allerta+Stencil&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="css/projects.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/certifications.css">
@@ -45,7 +55,6 @@
     <!-- Painterly wild grass & reeds framing the bottom corners,
          cropped from the reference artwork (certifications-grass-*.webp) -->
     <div class="garden-backdrop" aria-hidden="true">
-        <canvas id="gardenCanvas" class="garden-canvas"></canvas>
         <span class="garden-grass garden-grass--left"></span>
         <span class="garden-grass garden-grass--right"></span>
         <span class="garden-butterfly"></span>
@@ -64,15 +73,6 @@
     <main class="main-content" id="main-content">
         <section class="content-section certifications-page" id="certifications-page">
 
-            <!-- ← Home back link -->
-            <a href="index.html" class="back-link" id="back-home">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="19" y1="12" x2="5" y2="12" />
-                    <polyline points="12 19 5 12 12 5" />
-                </svg>
-                Home
-            </a>
-
             <div class="cert-details-container">
 
                 <!-- ════ NASA Space Apps Challenge Hero Section ════ -->
@@ -85,9 +85,9 @@
                     <div class="nasa-scrapbook-showcase">
                         <!-- Space Stickers with floating animations -->
                         <img src="assets/sticker-astronaut.svg" class="cosmic-sticker sticker-astro-pos"
-                            alt="Floating Astronaut Sticker" loading="lazy">
+                            alt="Floating Astronaut Sticker" width="200" height="240" loading="eager" fetchpriority="high" decoding="sync">
                         <img src="assets/sticker-planet.svg" class="cosmic-sticker sticker-planet-pos"
-                            alt="Saturn Planet Sticker" loading="lazy">
+                            alt="Saturn Planet Sticker" width="220" height="180" loading="eager" fetchpriority="high" decoding="sync">
 
                         <!-- Cosmic Washi Tape -->
                         <div class="washi-tape-cosmic" aria-hidden="true">
@@ -101,7 +101,7 @@
                             <img src="assets/nasa_space_apps_cert.webp"
                                 alt="The 2026 NASA Space Apps Challenge Certificate - Galactic Problem Solver - Anika Binta Azad Shifa"
                                 class="nasa-cert-img ms-img-clickable" width="1980" height="1530" loading="eager"
-                                decoding="async">
+                                fetchpriority="high" decoding="sync">
                         </div>
                     </div>
                 </div>
@@ -355,7 +355,7 @@
                                     <img src="assets/echologyx_cert.webp"
                                         alt="EchoLogyx Designathon 2026 Certificate of Achievement - Special Recognition awarded to Anika Binta Azad Shifa"
                                         class="holo-cert-img ms-img-clickable" onclick="openLightbox(this)" width="2200"
-                                        height="1555" loading="eager" decoding="async">
+                                        height="1555" loading="lazy" decoding="async">
                                 </div>
                             </div>
 
@@ -365,7 +365,7 @@
                                     <img src="assets/echologyx_banner.webp"
                                         alt="EchoLogyx Designathon 2026 Winner Announcement - Team Puffsy Cloud (BDT 10K Prize)"
                                         class="winner-banner-img ms-img-clickable" onclick="openLightbox(this)"
-                                        width="1200" height="1157" loading="eager" decoding="async">
+                                        width="1200" height="1157" loading="lazy" decoding="async">
                                     <div class="winner-banner-caption">
                                         <div class="winner-team-info">
                                             <span class="winner-team-title">Team Puffsy Cloud</span>
@@ -906,7 +906,7 @@
                     </div>
                     <div class="cert-image-wrapper">
                         <img src="assets/micro1.webp" alt="Software Developer Certificate" class="cert-full-image"
-                            width="1600" height="1129" loading="eager" decoding="async" fetchpriority="high">
+                            width="1600" height="1129" loading="lazy" decoding="async">
                     </div>
                 </div>
 
@@ -1194,7 +1194,7 @@
 
                                 <!-- Realistic Foldback Binder Clip SVG -->
                                 <img src="assets/binder-clip.svg" alt="Binder Clip" class="binder-clip-img" width="74"
-                                    height="78">
+                                    height="78" loading="lazy">
                             </div>
 
                             <!-- Certificate Card (Frameless with washi tape) -->
@@ -1345,7 +1345,6 @@
         <div id="caption"></div>
     </div>
 
-    <script src="js/certifications-garden.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/fx.js" defer></script>
 

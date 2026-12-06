@@ -171,15 +171,26 @@
             animationFrameId = requestAnimationFrame(render);
         }
 
-        // Pause animation when hero leaves viewport
-        const observer = new IntersectionObserver(([entry]) => {
-            isVisible = entry.isIntersecting;
+        // Pause animation when hero leaves viewport OR while voyage intro gate covers screen
+        let heroVisible = true;
+        const gateClosed = () => document.documentElement.classList.contains('bloom-open');
+        const syncMotionCanvas = () => {
+            isVisible = heroVisible && !gateClosed();
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = 0;
             if (isVisible) {
-                cancelAnimationFrame(animationFrameId);
                 animationFrameId = requestAnimationFrame(render);
             }
+        };
+        const observer = new IntersectionObserver(([entry]) => {
+            heroVisible = entry.isIntersecting;
+            syncMotionCanvas();
         }, { threshold: 0.1 });
         observer.observe(motionCanvas);
+        new MutationObserver(syncMotionCanvas).observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['class'],
+        });
     }
 
     // ── 2. Paper planes: rounded, continuous flights across the homepage ──
@@ -192,76 +203,210 @@
         const scene = document.createElement('div');
         scene.className = 'page-flight-scene';
         scene.setAttribute('aria-hidden', 'true');
-        scene.innerHTML = `<svg class="page-flight-routes" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <defs>
-                <mask id="pageFlightRevealMain" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
-                    <path class="flight-reveal" fill="none" stroke="white" stroke-width="8"/>
-                </mask>
-                <mask id="pageFlightRevealSide" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
-                    <path class="flight-reveal" fill="none" stroke="white" stroke-width="8"/>
-                </mask>
-            </defs>
-            <path class="flight-guide"/>
-            <path class="flight-guide flight-guide--side"/>
-            <path class="flight-path" mask="url(#pageFlightRevealMain)"/>
-            <path class="flight-path flight-path--side" mask="url(#pageFlightRevealSide)"/>
-        </svg>`;
+        const routeCanvas = document.createElement('canvas');
+        routeCanvas.className = 'page-flight-routes';
+        scene.appendChild(routeCanvas);
         document.body.appendChild(scene);
 
-        const carriers = [0, 1].map(index => {
-            const carrier = document.createElement('div');
-            carrier.className = `page-flight-plane${index ? ' page-flight-plane--side' : ''}`;
-            scene.appendChild(carrier);
-            return carrier;
-        });
+        const carrier = document.createElement('div');
+        carrier.className = 'page-flight-plane';
+        const rotator = document.createElement('div');
+        rotator.className = 'page-flight-plane-rot';
+        carrier.appendChild(rotator);
+        scene.appendChild(carrier);
         const planeArt = plane.querySelector('svg');
         planeArt.setAttribute('viewBox', '35 4 60 62');
-        carriers[1].appendChild(planeArt.cloneNode(true));
-        carriers[0].appendChild(plane);
+        rotator.appendChild(plane);
         plane.dataset.rot = '0';
         document.body.classList.add('has-plane-flight');
 
-        const paths = [...scene.querySelectorAll('.flight-path')];
-        const guides = [...scene.querySelectorAll('.flight-guide')];
-        const reveals = [...scene.querySelectorAll('.flight-reveal')];
-        const artwork = carriers.map(el => el.querySelector('svg'));
+        const ctx = routeCanvas.getContext('2d');
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const measurePath = document.createElementNS(svgNS, 'path');
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
         const desktop = window.matchMedia('(min-width: 901px)');
         let reduceMotion = reduced.matches;
-        // Opposite corners on first paint, including the still illustration.
-        const startingPhases = () => desktop.matches ? [0.16, 0.96] : [0.4, 0];
-        const phases = startingPhases();
-        const durations = [42000, 36000];
-        let lengths = [0, 0];
+        const startingPhase = () => desktop.matches ? 0.032 : 0.04;
+        let phase = startingPhase();
+        let duration = 36000;
+        const SAMPLE_STEP = 2;
+
+        function smoothOpenPath(pts) {
+            const n = pts.length;
+            const t = 0.14;
+            let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+            for (let i = 0; i < n - 1; i++) {
+                const p0 = i > 0 ? pts[i - 1] : [2 * pts[0][0] - pts[1][0], 2 * pts[0][1] - pts[1][1]];
+                const p1 = pts[i];
+                const p2 = pts[i + 1];
+                const p3 = i + 2 < n ? pts[i + 2] : [2 * pts[n - 1][0] - pts[n - 2][0], 2 * pts[n - 1][1] - pts[n - 2][1]];
+                const c1x = p1[0] + (p2[0] - p0[0]) * t;
+                const c1y = p1[1] + (p2[1] - p0[1]) * t;
+                const c2x = p2[0] - (p3[0] - p1[0]) * t;
+                const c2y = p2[1] - (p3[1] - p1[1]) * t;
+                d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+            }
+            return d;
+        }
+        let sceneWidth = 0, sceneHeight = 0, sceneDpr = 1;
+        let readTop = 99999, readLeft = 0, readRight = 99999;
+        let contentPadLeft = 0, contentPadRight = 0;
+        let routeData = null;
         let frame = 0, previousTime = 0, releaseTimer = 0, readingFrame = 0;
         let hovering = false, settling = false;
         const activeDrags = new Set();
 
         const isStill = () => reduceMotion || document.documentElement.dataset.motion === 'off';
-        const canFly = () => !document.hidden && !isStill() && !hovering && !activeDrags.size && !settling;
+        const gateOpen = () => document.documentElement.classList.contains('bloom-open');
+        const canFly = () => !document.hidden && !gateOpen() && !isStill() && !hovering && !activeDrags.size && !settling;
         const wrap = (value, length) => (value % length + length) % length;
+        const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+
+        function readingMaskAlpha(x, y, feather) {
+            if (y <= readTop) return 1;
+            const topVis = 1 - clamp01((y - readTop) / 28);
+            let sideVis = 0;
+            if (x < readLeft) sideVis = clamp01((readLeft - x) / feather);
+            else if (x > readRight) sideVis = clamp01((x - readRight) / feather);
+            return Math.max(topVis, sideVis);
+        }
+
+        function samplePass(pass, dist) {
+            const d = Math.max(0, Math.min(pass.length, dist));
+            const idxF = d / pass.step;
+            const maxIdx = pass.count - 1;
+            const i0 = Math.min(maxIdx - 1, Math.floor(idxF));
+            const i1 = i0 + 1;
+            const t = idxF - i0;
+            return {
+                x: pass.xs[i0] + (pass.xs[i1] - pass.xs[i0]) * t,
+                y: pass.ys[i0] + (pass.ys[i1] - pass.ys[i0]) * t,
+            };
+        }
+
+        function resolvePassAt(totalDist) {
+            const wrapped = wrap(totalDist, routeData.totalLength);
+            for (let i = 0; i < routeData.passes.length; i++) {
+                const pass = routeData.passes[i];
+                if (wrapped <= pass.end || i === routeData.passes.length - 1) {
+                    return { pass, dist: wrapped - pass.start };
+                }
+            }
+            const last = routeData.passes[routeData.passes.length - 1];
+            return { pass: last, dist: last.length };
+        }
+
+        function drawPassDashedArc(c, pass, startDist, endDist, dashLen, gapLen) {
+            const aClamped = Math.max(0, startDist);
+            const bClamped = Math.min(pass.length, endDist);
+            if (bClamped <= aClamped + 0.15) return;
+            const period = dashLen + gapLen;
+            const step = pass.step;
+            c.beginPath();
+            for (let s = Math.floor(aClamped / period) * period; s < bClamped; s += period) {
+                const a = Math.max(s, aClamped);
+                const b = Math.min(s + dashLen, bClamped);
+                if (b <= a + 0.15) continue;
+                const p0 = samplePass(pass, a);
+                c.moveTo(p0.x, p0.y);
+                for (let d = a + step; d < b; d += step) {
+                    const p = samplePass(pass, d);
+                    c.lineTo(p.x, p.y);
+                }
+                const pEnd = samplePass(pass, b);
+                c.lineTo(pEnd.x, pEnd.y);
+            }
+            c.stroke();
+        }
 
         function paint() {
+            if (!ctx || !sceneWidth || !sceneHeight || !routeData || !routeData.totalLength) return;
             const still = isStill();
-            paths.forEach((path, index) => {
-                const length = lengths[index];
-                if (!length) return;
-                const progress = still ? startingPhases()[index] : phases[index];
-                const distance = length * progress;
-                const point = path.getPointAtLength(distance);
-                const ahead = path.getPointAtLength(wrap(distance + 3, length));
-                const behind = path.getPointAtLength(wrap(distance - 3, length));
-                const angle = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180 / Math.PI + 45;
-                carriers[index].style.transform = `translate(${point.x.toFixed(2)}px, ${point.y.toFixed(2)}px)`;
-                carriers[index].style.opacity = still ? '0.7' : index ? '0.74' : '0.88';
-                artwork[index].style.rotate = `${angle.toFixed(2)}deg`;
-                // A short wake wraps around the closed curve, so neither plane
-                // teleports nor leaves a growing tangle of ink at each lap.
-                const wake = length * (index ? 0.38 : 0.3);
-                reveals[index].style.strokeDasharray = still ? `${length} ${length}` : `${wake} ${length - wake}`;
-                reveals[index].style.strokeDashoffset = still ? '0' : `${-(distance - 25 - wake)}`;
-                path.style.opacity = still ? '0.3' : index ? '0.54' : '0.7';
-            });
+            const isDesktop = desktop.matches;
+            const feather = isDesktop ? 24 : 8;
+            const strokeW = isDesktop ? 1.8 : 1.4;
+            const dash = isDesktop ? 7 : 5;
+            const gap = isDesktop ? 14 : 11;
+
+            ctx.setTransform(sceneDpr, 0, 0, sceneDpr, 0, 0);
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.clearRect(0, 0, sceneWidth, sceneHeight);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = strokeW;
+
+            const progress = still ? startingPhase() : phase;
+            const { pass, dist } = resolvePassAt(routeData.totalLength * progress);
+            const point = samplePass(pass, dist);
+            const ahead = samplePass(pass, dist + 3);
+            const behind = samplePass(pass, dist - 3);
+            const angle = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180 / Math.PI + 45;
+            const baseOp = still ? 0.7 : 0.88;
+            const maskOp = readingMaskAlpha(point.x, point.y, feather);
+            carrier.style.transform = `translate3d(${point.x.toFixed(2)}px, ${point.y.toFixed(2)}px, 0)`;
+            carrier.style.opacity = (baseOp * maskOp).toFixed(3);
+            rotator.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+
+            // Short, softly tapering dashed wake right behind the plane within the active pass.
+            ctx.strokeStyle = '#7fa9c9';
+            const wake = isDesktop ? 200 : 130;
+            const endDist = dist - 24;
+            const startDist = endDist - wake;
+            const bands = 5;
+            const bandLen = wake / bands;
+            const baseWakeAlpha = still ? 0.42 : 0.72;
+            ctx.save();
+            for (let i = 0; i < bands; i++) {
+                const a = startDist + i * bandLen;
+                const b = a + bandLen;
+                ctx.globalAlpha = baseWakeAlpha * ((i + 1) / bands);
+                drawPassDashedArc(ctx, pass, a, b, dash, gap);
+            }
+            ctx.restore();
+
+            // Soft reading-area erase inside canvas so scrolling triggers zero CSS mask repaints
+            if (readTop < sceneHeight && readRight > readLeft) {
+                const x0 = Math.max(0, readLeft - feather);
+                const x1 = Math.min(sceneWidth, readRight + feather);
+                const y0 = Math.max(0, readTop);
+                const yCore = Math.min(sceneHeight, y0 + 28);
+                if (x1 > x0 && sceneHeight > y0) {
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'destination-out';
+                    // Core body below the top 28px fade: erase horizontally with feather
+                    if (sceneHeight > yCore) {
+                        const coreX0 = Math.max(x0, readLeft);
+                        const coreX1 = Math.min(x1, readRight);
+                        if (coreX1 > coreX0) {
+                            ctx.fillStyle = '#000';
+                            ctx.fillRect(coreX0, yCore, coreX1 - coreX0, sceneHeight - yCore);
+                        }
+                        if (readLeft > x0) {
+                            const gL = ctx.createLinearGradient(x0, 0, readLeft, 0);
+                            gL.addColorStop(0, 'rgba(0,0,0,0)');
+                            gL.addColorStop(1, 'rgba(0,0,0,1)');
+                            ctx.fillStyle = gL;
+                            ctx.fillRect(x0, yCore, readLeft - x0, sceneHeight - yCore);
+                        }
+                        if (x1 > readRight) {
+                            const gR = ctx.createLinearGradient(readRight, 0, x1, 0);
+                            gR.addColorStop(0, 'rgba(0,0,0,1)');
+                            gR.addColorStop(1, 'rgba(0,0,0,0)');
+                            ctx.fillStyle = gR;
+                            ctx.fillRect(readRight, yCore, x1 - readRight, sceneHeight - yCore);
+                        }
+                    }
+                    // Top 28px transition strip: fade gently vertically
+                    if (yCore > y0 && readRight > readLeft) {
+                        const gT = ctx.createLinearGradient(0, y0, 0, yCore);
+                        gT.addColorStop(0, 'rgba(0,0,0,0)');
+                        gT.addColorStop(1, 'rgba(0,0,0,1)');
+                        ctx.fillStyle = gT;
+                        ctx.fillRect(readLeft, y0, readRight - readLeft, yCore - y0);
+                    }
+                    ctx.restore();
+                }
+            }
         }
 
         function tick(now) {
@@ -269,7 +414,7 @@
             if (!canFly()) return;
             const delta = previousTime ? Math.min(now - previousTime, 64) : 0;
             previousTime = now;
-            phases.forEach((phase, index) => { phases[index] = (phase + delta / durations[index]) % 1; });
+            phase = (phase + delta / duration) % 1;
             paint();
             frame = requestAnimationFrame(tick);
         }
@@ -287,11 +432,10 @@
             readingFrame = 0;
             const bounds = content.getBoundingClientRect();
             const origin = scene.getBoundingClientRect();
-            const style = getComputedStyle(content);
-            const top = Math.max(-28, Math.min(origin.height, bounds.top - origin.top - 20));
-            scene.style.setProperty('--flight-reading-top', `${top}px`);
-            scene.style.setProperty('--flight-reading-left', `${bounds.left + parseFloat(style.paddingLeft) - 4}px`);
-            scene.style.setProperty('--flight-reading-right', `${bounds.right - parseFloat(style.paddingRight) + 4}px`);
+            readTop = Math.max(-28, Math.min(origin.height, bounds.top - origin.top - 20));
+            readLeft = bounds.left + contentPadLeft - 4;
+            readRight = bounds.right - contentPadRight + 4;
+            if (!canFly()) paint();
         }
 
         function queueReadingArea() {
@@ -302,46 +446,54 @@
             const w = scene.clientWidth;
             const h = scene.clientHeight;
             if (!w || !h) return;
-            const left = desktop.matches ? 0.055 : 0.022;
-            const right = 1 - left;
-            // Reflected control handles give every join (including the seam)
-            // the same tangent. These are loose loops, not outlines of the cards.
-            const routes = [
-                `M ${w * left} ${h * 0.45}
-                 C ${w * left} ${h * 0.14}, ${w * 0.31} ${h * 0.04}, ${w * 0.55} ${h * 0.14}
-                 C ${w * 0.79} ${h * 0.24}, ${w * right} ${h * 0.25}, ${w * right} ${h * 0.51}
-                 C ${w * right} ${h * 0.77}, ${w * 0.73} ${h * 0.93}, ${w * 0.49} ${h * 0.87}
-                 C ${w * 0.25} ${h * 0.81}, ${w * left} ${h * 0.76}, ${w * left} ${h * 0.45} Z`,
-                // The smaller oval lives on the right and runs counterclockwise:
-                // its plane climbs from the lower-right while the main one heads east.
-                `M ${w * 0.95} ${h * 0.61}
-                 C ${w * 0.928} ${h * 0.445}, ${w * 0.82} ${h * 0.2965}, ${w * 0.71} ${h * 0.28}
-                 C ${w * 0.6} ${h * 0.2635}, ${w * 0.528} ${h * 0.385}, ${w * 0.55} ${h * 0.55}
-                 C ${w * 0.572} ${h * 0.715}, ${w * 0.68} ${h * 0.8635}, ${w * 0.79} ${h * 0.88}
-                 C ${w * 0.9} ${h * 0.8965}, ${w * 0.972} ${h * 0.775}, ${w * 0.95} ${h * 0.61} Z`
-            ];
-            if (!desktop.matches) {
-                // A tall, round-ended circuit spends time in the narrow phone
-                // gutters instead of hiding both planes beneath the reading column.
-                const edge = 10;
-                const mobileRoute = `M ${edge} ${h * 0.25}
-                    C ${edge} ${h * 0.05}, ${w - edge} ${h * 0.05}, ${w - edge} ${h * 0.25}
-                    C ${w - edge} ${h * 0.45}, ${w - edge} ${h * 0.55}, ${w - edge} ${h * 0.75}
-                    C ${w - edge} ${h * 0.95}, ${edge} ${h * 0.95}, ${edge} ${h * 0.75}
-                    C ${edge} ${h * 0.55}, ${edge} ${h * 0.45}, ${edge} ${h * 0.25} Z`;
-                routes[0] = mobileRoute;
-                // Start on the opposite gutter and travel in the other direction.
-                routes[1] = `M ${edge} ${h * 0.75}
-                    C ${edge} ${h * 0.55}, ${edge} ${h * 0.45}, ${edge} ${h * 0.25}
-                    C ${edge} ${h * 0.05}, ${w - edge} ${h * 0.05}, ${w - edge} ${h * 0.25}
-                    C ${w - edge} ${h * 0.45}, ${w - edge} ${h * 0.55}, ${w - edge} ${h * 0.75}
-                    C ${w - edge} ${h * 0.95}, ${edge} ${h * 0.95}, ${edge} ${h * 0.75} Z`;
+            sceneWidth = w;
+            sceneHeight = h;
+            sceneDpr = Math.min(window.devicePixelRatio || 1, 2);
+            const cStyle = getComputedStyle(content);
+            contentPadLeft = parseFloat(cStyle.paddingLeft) || 0;
+            contentPadRight = parseFloat(cStyle.paddingRight) || 0;
+            routeCanvas.width = Math.round(w * sceneDpr);
+            routeCanvas.height = Math.round(h * sceneDpr);
+
+            // Independent cross-screen trajectories entering and exiting off-screen
+            // from varied edges (horizontal, steep diagonal, bottom-up, reverse swoop)
+            // so the path stays unpatterned without circular loops.
+            const passDefs = desktop.matches
+                ? [
+                    [[-60, h * 0.28], [w * 0.24, h * 0.24], [w * 0.56, h * 0.13], [w * 0.84, h * 0.22], [w + 170, h * 0.10]],
+                    [[w * 0.28, -60], [w * 0.35, h * 0.34], [w * 0.49, h * 0.74], [w * 0.58, h + 170]],
+                    [[-60, h * 0.86], [w * 0.24, h * 0.65], [w * 0.54, h * 0.34], [w * 0.68, -170]],
+                    [[w + 60, h * 0.38], [w * 0.83, h * 0.27], [w * 0.69, h * 0.56], [w * 0.87, h * 0.84], [w * 0.64, h + 170]],
+                    [[w * 0.88, h + 60], [w * 0.62, h * 0.76], [w * 0.28, h * 0.60], [-170, h * 0.52]],
+                ]
+                : [
+                    [[-50, h * 0.20], [w * 0.46, h * 0.11], [w + 150, h * 0.26]],
+                    [[w * 0.26, -50], [w * 0.58, h * 0.46], [w * 0.38, h + 150]],
+                    [[-50, h * 0.78], [w * 0.48, h * 0.52], [w * 0.78, -150]],
+                    [[w + 50, h * 0.36], [w * 0.76, h * 0.62], [-150, h * 0.82]],
+                    [[w * 0.78, h + 50], [w * 0.44, h * 0.64], [-150, h * 0.38]],
+                ];
+
+            const passes = [];
+            let totalLength = 0;
+            for (const pts of passDefs) {
+                measurePath.setAttribute('d', smoothOpenPath(pts));
+                const len = measurePath.getTotalLength();
+                const count = Math.max(2, Math.ceil(len / SAMPLE_STEP));
+                const step = len / (count - 1);
+                const xs = new Float32Array(count);
+                const ys = new Float32Array(count);
+                for (let i = 0; i < count; i++) {
+                    const pt = measurePath.getPointAtLength(Math.min(len, i * step));
+                    xs[i] = pt.x;
+                    ys[i] = pt.y;
+                }
+                passes.push({ length: len, count, step, xs, ys, start: totalLength, end: totalLength + len });
+                totalLength += len;
             }
-            scene.querySelector('svg').setAttribute('viewBox', `0 0 ${w} ${h}`);
-            routes.forEach((d, index) => {
-                [paths[index], guides[index], reveals[index]].forEach(el => el.setAttribute('d', d));
-                lengths[index] = paths[index].getTotalLength();
-            });
+            duration = Math.max(30000, Math.min(54000, Math.round(totalLength / (desktop.matches ? 0.175 : 0.105))));
+            routeData = { totalLength, passes };
+
             updateReadingArea();
             paint();
         }
@@ -352,7 +504,7 @@
         desktop.addEventListener('change', () => { hovering = false; layout(); sync(); });
         document.addEventListener('visibilitychange', sync);
         window.addEventListener('blur', () => { hovering = false; sync(); });
-        new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
+        new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion', 'class'] });
         new ResizeObserver(layout).observe(scene);
         const readingObserver = new ResizeObserver(queueReadingArea);
         readingObserver.observe(content);

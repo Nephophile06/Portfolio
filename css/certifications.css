@@ -11,28 +11,14 @@ body.page-certifications {
 }
 
 html.certifications-garden {
-    background-color: #a8c599;
-    /* Mottled watercolor wall, painted in pure CSS gradients as a seamless base
-       matching the user inspiration reference: luminous mint highlights sweeping
-       across the upper center, with gentle pastel sage gatherings in the corners. */
+    background-color: #b2d1a2;
     background-image:
-        /* Luminous pale mint pools (chalk/gouache blooms) */
-        radial-gradient(ellipse 65% 55% at 46% 42%, rgba(242, 252, 238, 0.72) 0%, rgba(230, 246, 224, 0.48) 45%, rgba(205, 230, 196, 0.18) 75%, transparent 100%),
-        radial-gradient(ellipse 60% 48% at 72% 26%, rgba(235, 248, 228, 0.55) 0%, rgba(215, 238, 208, 0.30) 50%, transparent 85%),
-        radial-gradient(ellipse 50% 42% at 22% 58%, rgba(228, 244, 220, 0.45) 0%, rgba(200, 224, 190, 0.20) 55%, transparent 80%),
-        /* Organic sponge mottle dabs */
-        radial-gradient(ellipse 32% 24% at 58% 34%, rgba(246, 252, 242, 0.45) 0%, transparent 70%),
-        radial-gradient(ellipse 28% 20% at 36% 40%, rgba(244, 252, 240, 0.50) 0%, transparent 68%),
-        radial-gradient(ellipse 30% 22% at 50% 64%, rgba(234, 248, 228, 0.42) 0%, transparent 70%),
-        radial-gradient(ellipse 24% 18% at 74% 54%, rgba(222, 240, 214, 0.35) 0%, transparent 70%),
-        /* Soft pastel moss & forest vignette shading (corners and edges) */
-        radial-gradient(ellipse 55% 45% at 0% 0%, rgba(92, 118, 80, 0.50) 0%, rgba(108, 136, 94, 0.30) 50%, transparent 80%),
-        radial-gradient(ellipse 48% 38% at 95% 0%, rgba(100, 128, 88, 0.38) 0%, transparent 75%),
-        radial-gradient(ellipse 58% 48% at 50% 100%, rgba(88, 114, 76, 0.55) 0%, rgba(102, 130, 88, 0.32) 50%, transparent 85%),
-        radial-gradient(ellipse 42% 40% at 0% 85%, rgba(86, 112, 74, 0.45) 0%, transparent 75%),
-        radial-gradient(ellipse 42% 38% at 100% 80%, rgba(105, 135, 92, 0.38) 0%, transparent 75%),
-        /* Diagonal base wash foundation */
-        linear-gradient(135deg, #7c9e6c 0%, #92b482 28%, #b2d1a2 56%, #89ab78 100%);
+        url('../assets/certifications-garden-grain.webp'),
+        url('../assets/certifications-garden-bg.webp'),
+        linear-gradient(225deg, #d7ecd0 0%, #b2d1a2 52%, #7f9f71 100%);
+    background-position: 0 0, center center, center center;
+    background-size: 160px 160px, cover, cover;
+    background-repeat: repeat, no-repeat, no-repeat;
     background-attachment: fixed;
 }
 
@@ -43,17 +29,6 @@ html.certifications-garden {
     overflow: hidden;
     pointer-events: none;
     user-select: none;
-}
-
-/* Procedural high-definition watercolor & sponge plaster canvas: 100% code */
-.page-certifications .garden-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -2;
-    pointer-events: none;
-    display: block;
 }
 
 /* Painterly wild grass cropped from the reference, framing the foot of the
@@ -94,7 +69,7 @@ html.certifications-garden {
     width: min(clamp(92px, 8vw, 138px), 16vh);
     aspect-ratio: 834 / 980;
     z-index: 0;
-    background: url('../assets/certifications-butterfly.svg') top right / contain no-repeat;
+    background: url('../assets/certifications-butterfly.webp') top right / contain no-repeat;
     pointer-events: none;
     filter: drop-shadow(0 12px 24px rgba(45, 62, 38, 0.16));
     transform: rotate(-26deg);
@@ -285,13 +260,13 @@ html.certifications-garden .personal-navbar,
 }
 
 /* ── Certifications Page Container ─── */
-.certifications-page {
+.page-certifications .certifications-page {
     position: relative;
     z-index: 1;
     width: 100%;
     max-width: 1080px;
     margin: 0 auto;
-    padding: clamp(20px, 4vw, 40px) clamp(16px, 4vw, 56px) 32px;
+    padding: clamp(56px, 6.5vw, 96px) clamp(16px, 4vw, 56px) 32px;
     box-sizing: border-box;
 }
 

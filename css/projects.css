@@ -79,6 +79,7 @@ html.projects-atelier .projects-footer p {
     z-index: 0;
     pointer-events: auto;
     cursor: default;
+    contain: layout style;
     transform-origin: 50% 92%;
     transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -87,11 +88,25 @@ html.projects-atelier .projects-footer p {
     transform: scale(1.012);
 }
 
+/* Freeze ambient lotus updates while viewing an inline video demo or modal. */
+.page-projects:has(.video-modal-backdrop.is-open) .lotus-art,
+.page-projects:has(.video-modal-backdrop.is-open) .lotus-ripple-ring,
+.page-projects:has(.video-modal-backdrop.is-open) .lotus-drop-dot,
+.page-projects:has(.video-modal-backdrop.is-open) .lotus-drop-ring,
+.page-projects:has(.video-facade.is-playing) .lotus-art,
+.page-projects:has(.video-facade.is-playing) .lotus-ripple-ring,
+.page-projects:has(.video-facade.is-playing) .lotus-drop-dot,
+.page-projects:has(.video-facade.is-playing) .lotus-drop-ring {
+    animation-play-state: paused;
+}
+
 .page-projects .lotus-art {
     position: absolute;
     inset: 0;
     background: url('../assets/projects-lotus-watercolor.webp') center / contain no-repeat;
     transform-origin: 50% 88%;
+    contain: layout paint;
+    backface-visibility: hidden;
     animation: lotusBreeze 12s ease-in-out infinite;
     will-change: transform;
 }
@@ -101,36 +116,65 @@ html.projects-atelier .projects-footer p {
     inset: 0;
     width: 100%;
     height: 100%;
-    overflow: visible;
     pointer-events: none;
+    contain: layout style;
 }
 
 .page-projects .lotus-ripple-ring {
-    stroke-width: 0.85;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
+    position: absolute;
+    border: 1px solid rgba(127, 154, 166, 0.9);
+    border-radius: 50%;
+    box-sizing: border-box;
     opacity: 0;
-    transform-box: fill-box;
     transform-origin: center;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
     animation: lotusRipple 8.5s ease-out infinite;
 }
 
+.page-projects .lotus-ripple-ring--1,
+.page-projects .lotus-ripple-ring--2 {
+    left: 10.952%;
+    top: 54.981%;
+    width: 5.714%;
+    height: 2.820%;
+}
+
+.page-projects .lotus-ripple-ring--3 {
+    left: 33.333%;
+    top: 82.143%;
+    width: 11.905%;
+    height: 4.887%;
+}
+
 .page-projects .lotus-drop-dot {
-    fill: #7fa8b6;
+    position: absolute;
+    left: 29.643%;
+    top: 79.662%;
+    width: 0.714%;
+    height: 1.579%;
+    border-radius: 50%;
+    background: #7fa8b6;
     opacity: 0;
-    transform-box: fill-box;
     transform-origin: center;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
     animation: lotusDrop 11s ease-in infinite;
 }
 
 .page-projects .lotus-drop-ring {
-    fill: none;
-    stroke: #7f9aa6;
-    stroke-width: 0.8;
-    vector-effect: non-scaling-stroke;
+    position: absolute;
+    left: 28.452%;
+    top: 79.605%;
+    width: 3.095%;
+    height: 1.692%;
+    border-radius: 50%;
+    border: 1px solid rgba(127, 154, 166, 0.85);
+    box-sizing: border-box;
     opacity: 0;
-    transform-box: fill-box;
     transform-origin: center;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
     animation: lotusDropRing 11s ease-out infinite;
 }
 
@@ -149,9 +193,9 @@ html.projects-atelier .projects-footer p {
 }
 
 @keyframes lotusDrop {
-    0%, 58% { opacity: 0; transform: translateY(-88px) scale(0.85); }
+    0%, 58% { opacity: 0; transform: translateY(-36px) scale(0.85); }
     60% { opacity: 0.50; }
-    70% { opacity: 0.58; transform: translateY(-3px) scale(1); }
+    70% { opacity: 0.58; transform: translateY(-2px) scale(1); }
     72% { opacity: 0.18; transform: translateY(0) scale(1.05); }
     75%, 100% { opacity: 0; transform: translateY(0) scale(0.6); }
 }
@@ -410,12 +454,12 @@ html.projects-atelier .projects-footer p {
 }
 
 /* ── Page container ────────────────── */
-.projects-page {
+.page-projects .projects-page {
     position: relative;
     z-index: 1;
     max-width: 1080px;
     margin: 0 auto;
-    padding: 40px 56px 32px;
+    padding: clamp(56px, 6.5vw, 96px) 56px 32px;
 }
 
 /* ── Back link ─────────────────────── */
@@ -1550,8 +1594,8 @@ html.projects-atelier .projects-footer p {
 
 /* ── Responsive ────────────────────────── */
 @media (max-width: 700px) {
-    .projects-page {
-        padding: 24px 20px 0;
+    .page-projects .projects-page {
+        padding: 44px 20px 0;
     }
 
     .hero-screens {

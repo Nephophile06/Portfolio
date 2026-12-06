@@ -23,6 +23,18 @@ html.bloom-open {
     overflow: hidden;
 }
 
+/* Pause background homepage animations while the fullscreen voyage gate is open. */
+html.bloom-open #main-content,
+html.bloom-open #main-content *,
+html.bloom-open .sky-doodles *,
+html.bloom-open .cloud-layer *,
+html.bloom-open .page-flight-scene *,
+html.bloom-open .desk-mascot,
+html.bloom-open .desk-mascot *,
+html.bloom-open .doodle--sparkle {
+    animation-play-state: paused !important;
+}
+
 .bloom-intro {
     position: fixed;
     inset: 0;
@@ -72,6 +84,8 @@ html.bloom-open {
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
 }
 
 @keyframes voyageStageIn {

@@ -148,10 +148,6 @@ html[data-motion="off"] .sky-doodles .doodle-flyer {
     top: max(22px, calc(12vh - 68px));
 }
 
-.hero-doodles .doodle--jelly {
-    top: max(18px, calc(9vh - 68px));
-}
-
 /* Slow cloud banks sit under the canvas and the paper desk */
 .creative-hero-desk::before,
 .creative-hero-desk::after {
@@ -755,7 +751,7 @@ html[data-motion="off"] .sky-doodles .doodle-flyer {
 }
 
 /* Homepage-wide flight, above the sky but below the desk and reading content.
-   A soft reading-area mask keeps the ink out of the copy as the page scrolls. */
+   Canvas compositing keeps the ink out of the copy as the page scrolls. */
 .page-flight-scene {
     position: fixed;
     inset: var(--navbar-height) 0 0;
@@ -763,14 +759,7 @@ html[data-motion="off"] .sky-doodles .doodle-flyer {
     overflow: hidden;
     pointer-events: none;
     user-select: none;
-    --flight-reading-top: 100vh;
-    --flight-reading-left: 0px;
-    --flight-reading-right: 100vw;
-    --flight-reading-feather: 24px;
-    mask-image:
-        linear-gradient(to bottom, #000 var(--flight-reading-top), transparent calc(var(--flight-reading-top) + 28px)),
-        linear-gradient(to right, #000 calc(var(--flight-reading-left) - var(--flight-reading-feather)), transparent var(--flight-reading-left), transparent var(--flight-reading-right), #000 calc(var(--flight-reading-right) + var(--flight-reading-feather)));
-    mask-composite: add;
+    contain: layout style size;
 }
 
 .page-flight-routes {
@@ -794,16 +783,8 @@ html[data-motion="off"] .sky-doodles .doodle-flyer {
     opacity: .1;
 }
 
-.flight-guide--side {
-    opacity: .07;
-}
-
 .flight-path {
     stroke: var(--sky-500);
-}
-
-.flight-path--side {
-    stroke: var(--sky-400);
 }
 
 .page-flight-plane {
@@ -815,12 +796,15 @@ html[data-motion="off"] .sky-doodles .doodle-flyer {
     margin: -32px 0 0 -31px;
     opacity: 0;
     pointer-events: none;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
 }
 
-.page-flight-plane--side {
-    width: 49px;
-    height: 51px;
-    margin: -25.5px 0 0 -24.5px;
+.page-flight-plane-rot {
+    position: absolute;
+    inset: 0;
+    transform-origin: center;
+    will-change: transform;
 }
 
 .page-flight-plane svg {
@@ -828,7 +812,6 @@ html[data-motion="off"] .sky-doodles .doodle-flyer {
     height: 100%;
     display: block;
     overflow: visible;
-    transform-origin: center;
 }
 
 .page-flight-scene .plane-resting-trail {
@@ -882,12 +865,6 @@ html[data-motion="off"] .sky-doodles .doodle-flyer {
         margin: -12px 0 0 -11px;
     }
 
-    .page-flight-plane--side {
-        width: 18px;
-        height: 20px;
-        margin: -10px 0 0 -9px;
-    }
-
     .page-flight-scene .sticker-plane {
         pointer-events: none;
     }
@@ -896,10 +873,6 @@ html[data-motion="off"] .sky-doodles .doodle-flyer {
     .flight-path {
         stroke-width: 1.4;
         stroke-dasharray: 5 11;
-    }
-
-    .flight-guide--side {
-        opacity: 0;
     }
 }
 
@@ -1031,6 +1004,12 @@ html[data-motion="off"] .sky-doodles .doodle-flyer {
     .mascot-bubble {
         right: 12px;
         bottom: 204px;
+    }
+
+    .doodle--sparkle {
+        width: 46px;
+        bottom: 108px;
+        right: 110px;
     }
 }
 

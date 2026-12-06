@@ -30,9 +30,13 @@
     <!-- Preload the existing Inter Latin font to avoid a late font-swap shift. -->
     <link rel="preload" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
         as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/projects-bg-texture.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="assets/projects-lotus-watercolor.webp" as="image" type="image/webp">
+    <link rel="preload" href="assets/projects-sunflower.webp" as="image" type="image/webp">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Allerta+Stencil&family=Oxanium:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Allerta+Stencil&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/notebook.css">
     <link rel="stylesheet" href="css/projects.css">
@@ -54,22 +58,16 @@
 
         <!-- Left Lotus Watercolor Sketch & Right Sunflower -->
         <!-- Hand-painted lotus, lily pads and pond ripples (watercolor study).
-             The SVG only adds slow, drifting ripples and a single falling drop. -->
+             GPU-composited spans keep ripples & drop off the SVG repaint path. -->
         <div class="atelier-lotus-wrap" aria-hidden="true">
             <span class="lotus-art"></span>
-            <svg class="lotus-motion" viewBox="0 0 840 532" preserveAspectRatio="none">
-                <g class="lotus-ripples" fill="none" stroke="#7f9aa6" stroke-linecap="round">
-                    <ellipse class="lotus-ripple-ring" cx="116" cy="300" rx="24" ry="7.5" />
-                    <ellipse class="lotus-ripple-ring" cx="116" cy="300" rx="24" ry="7.5"
-                        style="animation-delay: 2.6s" />
-                    <ellipse class="lotus-ripple-ring" cx="330" cy="450" rx="50" ry="13"
-                        style="animation-delay: 1.4s" />
-                </g>
-                <g class="lotus-drop">
-                    <ellipse class="lotus-drop-dot" cx="252" cy="428" rx="3" ry="4.2" />
-                    <ellipse class="lotus-drop-ring" cx="252" cy="428" rx="13" ry="4.5" />
-                </g>
-            </svg>
+            <div class="lotus-motion">
+                <span class="lotus-ripple-ring lotus-ripple-ring--1"></span>
+                <span class="lotus-ripple-ring lotus-ripple-ring--2" style="animation-delay: 2.6s"></span>
+                <span class="lotus-ripple-ring lotus-ripple-ring--3" style="animation-delay: 1.4s"></span>
+                <span class="lotus-drop-dot"></span>
+                <span class="lotus-drop-ring"></span>
+            </div>
         </div>
         <span class="atelier-sunflower"></span>
         <span class="atelier-heart-stamp"></span>
@@ -87,15 +85,6 @@
     <!-- Main Content -->
     <main class="main-content" id="main-content">
         <section class="content-section projects-page" id="projects-page">
-
-            <!-- ← Home back link -->
-            <a href="index.html" class="back-link" id="back-home">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="19" y1="12" x2="5" y2="12" />
-                    <polyline points="12 19 5 12 12 5" />
-                </svg>
-                Home
-            </a>
 
             <!-- Project Cards -->
             <div class="project-showcase" id="project-showcase">
