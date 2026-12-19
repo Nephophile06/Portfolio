@@ -323,8 +323,9 @@ html.bloom-open .doodle--sparkle {
     color: #35587a;
     cursor: pointer;
     text-decoration: underline;
-    text-decoration-style: dotted;
-    text-underline-offset: 3px;
+    text-decoration-style: solid;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
     transition: color 180ms ease;
 }
 

@@ -955,24 +955,50 @@ html[data-motion="off"] .sky-doodles .doodle-flyer {
 
 .mascot-bubble {
     position: fixed;
-    bottom: 250px;
-    right: 30px;
+    bottom: 254px;
+    right: 20px;
     z-index: 1001;
-    max-width: 170px;
-    padding: 10px 15px;
-    background: #ffffff;
-    border: 2px solid var(--ink);
-    border-radius: 14px 14px 2px 14px;
-    font-size: 0.84rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 234px;
+    min-height: 118px;
+    padding: 26px 42px 22px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-size: 0.80rem;
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.32;
     color: var(--ink);
-    box-shadow: 3px 5px 0 var(--sky-600);
     text-align: center;
     opacity: 0;
     pointer-events: none;
     transform: translateY(6px);
     transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.mascot-bubble.is-compact {
+    width: 122px;
+    min-height: 72px;
+    padding: 14px 20px;
+    bottom: 250px;
+    right: 36px;
+}
+
+.mascot-cloud-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.mascot-bubble-text {
+    position: relative;
+    z-index: 1;
 }
 
 .mascot-bubble.is-visible {
@@ -1003,7 +1029,7 @@ html[data-motion="off"] .sky-doodles .doodle-flyer {
 
     .mascot-bubble {
         right: 12px;
-        bottom: 204px;
+        bottom: 180px;
     }
 
     .doodle--sparkle {

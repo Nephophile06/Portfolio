@@ -36,7 +36,11 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Allerta+Stencil&family=Oxanium:wght@400;500;600;700&display=swap"
         rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Allerta+Stencil&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Allerta+Stencil&family=Oxanium:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
+    </noscript>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/notebook.css">
     <link rel="stylesheet" href="css/projects.css">
@@ -70,7 +74,6 @@
             </div>
         </div>
         <span class="atelier-sunflower"></span>
-        <span class="atelier-heart-stamp"></span>
     </div>
 
     <!-- Personal Top Navbar -->
@@ -147,12 +150,11 @@
                                 class="facade-poster" width="1280" height="720" loading="eager" fetchpriority="high">
                         </div>
 
-                        <iframe class="showcase-video-iframe" id="bookstoreIframe"
-                            data-src="https://www.youtube-nocookie.com/embed/tN2CPVq-wWk?autoplay=1&rel=0&modestbranding=1"
-                            src="" title="Bookstore Data Generator — Full Project Walkthrough" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen>
-                        </iframe>
+                        <video class="showcase-video-iframe" id="bookstoreIframe"
+                            data-src="https://github.com/Nephophile06/Portfolio/releases/download/v3.0/bookstore_demo.mp4"
+                            title="Bookstore Data Generator — Full Project Walkthrough" controls autoplay muted playsinline
+                            preload="none">
+                        </video>
                     </div>
                     <!-- Interactive Expanding Info Drawer on Hover -->
                     <div class="showcase-info showcase-drawer" id="bookstoreDrawer" tabindex="0" role="region"
@@ -249,12 +251,11 @@
                                 class="facade-poster" width="1280" height="720" loading="eager" fetchpriority="high">
                         </div>
 
-                        <iframe class="showcase-video-iframe" id="authIframe"
-                            data-src="https://www.youtube-nocookie.com/embed/l6s07G0mFxA?autoplay=1&rel=0&modestbranding=1"
-                            src="" title="User Management with Authentication — Walkthrough" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen>
-                        </iframe>
+                        <video class="showcase-video-iframe" id="authIframe"
+                            data-src="https://github.com/Nephophile06/Portfolio/releases/download/v2.0/user.management_demo.mp4"
+                            title="User Management with Authentication — Walkthrough" controls autoplay muted playsinline
+                            preload="none">
+                        </video>
                     </div>
                     <!-- Interactive Expanding Info Drawer on Hover -->
                     <div class="showcase-info showcase-drawer" id="authDrawer" tabindex="0" role="region"
@@ -342,12 +343,11 @@
                                 class="facade-poster" width="1280" height="720" loading="eager" fetchpriority="high">
                         </div>
 
-                        <iframe class="showcase-video-iframe" id="sketchifyIframe"
-                            data-src="https://www.youtube-nocookie.com/embed/QsGb9RA_kqU?autoplay=1&rel=0&modestbranding=1"
-                            src="" title="Sketchify — Full-Stack E-Commerce Walkthrough" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen>
-                        </iframe>
+                        <video class="showcase-video-iframe" id="sketchifyIframe"
+                            data-src="https://github.com/Nephophile06/Portfolio/releases/download/v1.0/sketchify_demo.mp4"
+                            title="Sketchify — Full-Stack E-Commerce Walkthrough" controls autoplay muted playsinline
+                            preload="none">
+                        </video>
                     </div>
                     <!-- Interactive Expanding Info Drawer on Hover -->
                     <div class="showcase-info showcase-drawer" id="sketchifyDrawer" tabindex="0" role="region"
@@ -484,7 +484,6 @@
 
     <script src="js/projects-atelier.js" defer></script>
     <script src="js/main.js" defer></script>
-    <script src="js/fx.js" defer></script>
 
 </body>
 

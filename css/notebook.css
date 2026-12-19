@@ -1,7 +1,7 @@
 /* =============================================================
    NOTEBOOK — visual-only layer, shared by all three pages.
    Keep this stylesheet last. No fonts, libraries or image textures.
-   Switches: <html data-motion="off" data-companion="off">.
+   Switches: <html data-motion="off">.
    ============================================================= */
 
 /* 1. Cloudy sky: paper, ink and a single muted-blue accent */
@@ -378,7 +378,7 @@ button, a, input, textarea, [role="button"] { -webkit-tap-highlight-color: trans
 .reveal-ready .pencil-line path { stroke-dashoffset: 100; transition: stroke-dashoffset 650ms ease 120ms; }
 .reveal-ready.visible .pencil-line path { stroke-dashoffset: 0; }
 .about-text { font-size: 0.92rem; line-height: 1.85; }
-.content-divider { margin: 44px 0; height: 0; background: none; border-top: 1px dashed var(--border-color); }
+.content-divider { margin: 44px 0; height: 0; background: none; border-top: 1px solid var(--border-color); }
 .block-header { margin-bottom: 24px; gap: 16px; }
 .view-all-link { min-height: 44px; font-family: var(--utility-font); font-size: 0.86rem; }
 
@@ -456,7 +456,7 @@ button, a, input, textarea, [role="button"] { -webkit-tap-highlight-color: trans
 #skills-section .block-title { margin-bottom: 36px; }
 
 /* 7. Certificate pinboard, with crisp images and no blur effects */
-.cert-detail-box { padding-bottom: 42px; margin-bottom: 42px; border-bottom-style: dashed; }
+.cert-detail-box { padding-bottom: 42px; margin-bottom: 42px; border-bottom-style: solid; }
 .cert-header-info { border-left: none; padding-left: 0; }
 .cert-detail-title { font-family: var(--font-stencil); font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
 .cert-detail-issuer { font-size: 0.83rem; }
@@ -507,8 +507,8 @@ button, a, input, textarea, [role="button"] { -webkit-tap-highlight-color: trans
 .talk-form input:focus, .talk-form textarea:focus { box-shadow: none; }
 .talk-form input:focus-visible, .talk-form textarea:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
 .talk-submit { min-height: 46px; background: var(--text-primary); color: var(--paper); border-color: var(--text-primary); transition: transform 180ms ease; }
-.projects-footer { border-top-style: dashed; margin-top: 44px; }
-.projects-footer p { font-family: var(--utility-font); font-size: 0.72rem; }
+.projects-footer { border-top: 1px solid var(--border-color); margin-top: 44px; }
+.projects-footer p { font-family: var(--utility-font); font-size: 0.92rem; }
 
 /* 9. Progressive enhancement. Content is visible without JavaScript.
    Only offscreen elements are armed for a one-shot reveal by main.js. */
@@ -521,23 +521,7 @@ button, a, input, textarea, [role="button"] { -webkit-tap-highlight-color: trans
 @keyframes notebook-out { to { opacity: 0; } }
 @keyframes notebook-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* 10. Gutter companion: 58px drawing, explicit hide button; never on touch.
-    No infinite animation or continuous requestAnimationFrame loop. */
-.doodle-companion { display: none; position: fixed; right: 24px; bottom: 26px; width: 78px; height: 108px; z-index: 150; }
-.doodle-button { position: absolute; bottom: 0; left: 10px; width: 58px; height: 70px; background: none; border: 0; color: var(--text-primary); }
-.doodle-button svg { width: 58px; height: 64px; overflow: visible; }
-.doodle-hide { position: absolute; top: 0; right: 0; width: 28px; height: 28px; background: var(--paper); border: 1px solid var(--border-color); border-radius: 50%; color: var(--text-secondary); font-size: 17px; }
-.doodle-bubble { position: absolute; bottom: 110px; right: 0; width: max-content; max-width: 156px; padding: 9px 12px; background: var(--paper); border: 1px solid var(--border-color); border-radius: 7px 7px 2px 7px; color: var(--text-primary); font-size: 0.76rem; box-shadow: 3px 3px 0 var(--paper-blue); pointer-events: none; }
-.doodle-arm { transform-origin: 44px 36px; }
-.doodle-companion.is-waving .doodle-arm { animation: doodle-wave 650ms ease; }
-.doodle-companion.is-curious .doodle-face { transform: translateY(-2px); }
-.doodle-face { transition: transform 160ms ease; }
-.doodle-eyes { transform-box: fill-box; transform-origin: center; }
-.doodle-companion.is-waving .doodle-eyes { animation: doodle-blink 650ms ease; }
-@keyframes doodle-wave { 25%, 65% { transform: rotate(-22deg); } 45%, 85% { transform: rotate(8deg); } }
-@keyframes doodle-blink { 45%, 55% { transform: scaleY(0.15); } 0%, 35%, 65%, 100% { transform: scaleY(1); } }
-
-/* 11. Desktop-only hover: touch never inherits a stuck hover transform */
+/* 10. Desktop-only hover: touch never inherits a stuck hover transform */
 @media (hover: hover) and (pointer: fine) {
     .navbar-link:hover::after { transform: scaleX(1) rotate(-2deg); }
     .project-card:hover { transform: translateY(-3px); box-shadow: 3px 3px 0 var(--paper-blue); }
@@ -546,9 +530,6 @@ button, a, input, textarea, [role="button"] { -webkit-tap-highlight-color: trans
     .drone-card:hover { transform: translateY(-3px); box-shadow: 3px 3px 0 var(--paper-blue); }
     .contact-link:hover, .view-all-link:hover, .back-link:hover { transform: translateY(-1px); }
     .talk-submit:hover { transform: translateY(-2px); }
-}
-@media (min-width: 1240px) and (hover: hover) and (pointer: fine) {
-    .doodle-companion { display: block; }
 }
 @media (hover: none), (pointer: coarse) {
     .project-card:hover, .showcase-card:hover, .drone-card:hover, .ms-cert-item:hover,
@@ -626,7 +607,6 @@ html[data-motion="off"] :is(.project-card, .showcase-card, .drone-card, .ms-cert
 html[data-motion="off"] .project-card:hover .project-img img { transform: none; }
 html[data-motion="off"] .slider-card.active:hover { transform: translateX(0) translateZ(50px) rotateY(0deg); }
 html[data-motion="off"]::view-transition-old(root), html[data-motion="off"]::view-transition-new(root) { animation: none; }
-html[data-companion="off"] .doodle-companion, .doodle-companion[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     .reveal-ready { opacity: 1; transform: none; }

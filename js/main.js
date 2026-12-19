@@ -375,10 +375,26 @@ function filterPostalCerts(category, btn) {
         const facade = card.querySelector('.video-facade');
         const iframe = card.querySelector('.showcase-video-iframe');
         if (facade && iframe) {
+            if (iframe.tagName === 'VIDEO') {
+                iframe.muted = true;
+                iframe.defaultMuted = true;
+                iframe.volume = 0;
+                iframe.addEventListener('volumechange', () => {
+                    if (!iframe.muted || iframe.volume !== 0) {
+                        iframe.muted = true;
+                        iframe.volume = 0;
+                    }
+                });
+            }
             function play() {
                 const dataSrc = iframe.getAttribute('data-src');
                 if (dataSrc && (!iframe.src || iframe.src === 'about:blank' || iframe.src === window.location.href)) {
                     iframe.src = dataSrc;
+                }
+                if (iframe.tagName === 'VIDEO') {
+                    iframe.muted = true;
+                    iframe.volume = 0;
+                    iframe.play?.().catch(() => {});
                 }
                 facade.classList.add('is-playing');
             }

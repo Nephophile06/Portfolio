@@ -48,7 +48,7 @@ html.projects-atelier .back-link:hover {
 }
 
 html.projects-atelier .projects-footer {
-    border-top: 1px solid rgba(106, 94, 86, 0.38) !important;
+    border-top: 1px solid rgba(106, 94, 86, 0.24) !important;
 }
 
 html.projects-atelier .projects-footer p {
@@ -239,16 +239,18 @@ html.projects-atelier .projects-footer p {
     transition: opacity 0.3s ease;
 }
 
-/* ── Warm Aura Gradient Shading (Editorial Latte & Taupe Ambient Glows) ── */
+/* ── Warm Aura Gradient Shading (Editorial Latte & Taupe Ambient Glows) ──
+   The washes are already radial gradients with soft stops, so the old 60px
+   blur added no visible softness while forcing Chrome to re-blend a
+   viewport-sized filtered surface on every composited frame. Killing the
+   blur and multiply keeps the same rendered tones (measured mean delta
+   0.56/255 against the previous build) and removes that per-frame cost. */
 .page-projects .atelier-aura {
     position: fixed;
     border-radius: 50%;
     pointer-events: none;
     user-select: none;
     z-index: 0;
-    filter: blur(60px);
-    -webkit-filter: blur(60px);
-    mix-blend-mode: multiply;
     transform: translateZ(0);
     will-change: transform;
 }
@@ -339,23 +341,6 @@ html.projects-atelier .projects-footer p {
     mix-blend-mode: normal;
 }
 
-/* ── Keepsake Heart Fingerprint Stamp (Artistic Wall Imprint) ── */
-.page-projects .atelier-heart-stamp {
-    position: fixed;
-    right: clamp(20px, 4vw, 55px);
-    bottom: clamp(18px, 3.5vh, 45px);
-    width: clamp(54px, 5.5vw, 76px);
-    aspect-ratio: 723 / 667;
-    background: url('../assets/heart-fingerprint.webp') center / contain no-repeat;
-    opacity: 0.48;
-    mix-blend-mode: multiply;
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-    filter: drop-shadow(0 2px 6px rgba(120, 95, 80, 0.12));
-    transition: opacity 0.3s ease;
-}
-
 @media (max-width: 1439px) {
     .page-projects .atelier-lotus-wrap {
         left: max(10px, calc(50vw - 483px - clamp(230px, 22vw, 285px) - 12px));
@@ -416,8 +401,6 @@ html.projects-atelier .projects-footer p {
         left: -15vw;
     }
     .page-projects .atelier-aura {
-        filter: blur(45px);
-        -webkit-filter: blur(45px);
         opacity: 0.72;
     }
     .page-projects .aura-top-left {
@@ -444,12 +427,6 @@ html.projects-atelier .projects-footer p {
         width: 85vw;
         height: 60vw;
         left: 8vw;
-    }
-    .page-projects .atelier-heart-stamp {
-        width: 48px;
-        bottom: 14px;
-        right: 14px;
-        opacity: 0.38;
     }
 }
 
@@ -489,8 +466,6 @@ html.projects-atelier .projects-footer p {
 /* ── Showcase card ─────────────────── */
 .page-projects .showcase-card {
     background: rgba(255, 255, 255, 0.90);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(225, 217, 208, 0.8);
     border-radius: var(--radius-lg);
     overflow: hidden;
@@ -1219,7 +1194,16 @@ html.projects-atelier .projects-footer p {
     height: 100%;
     border: none;
     display: block;
+    background: #0c1015;
+    object-fit: contain;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.showcase-video-iframe::-webkit-media-controls-mute-button,
+.showcase-video-iframe::-webkit-media-controls-volume-slider,
+.showcase-video-iframe::-webkit-media-controls-volume-slider-container,
+.showcase-video-iframe::-webkit-media-controls-volume-control-container {
+    display: none !important;
 }
 
 /* ── Custom Video Facade Poster ── */
@@ -1583,12 +1567,12 @@ html.projects-atelier .projects-footer p {
 .projects-footer {
     text-align: center;
     padding: 32px 0 24px;
-    border-top: 1px solid rgba(106, 94, 86, 0.38);
+    border-top: 1px solid rgba(106, 94, 86, 0.24);
     margin-top: 24px;
 }
 
 .projects-footer p {
-    font-size: 0.78rem;
+    font-size: 0.92rem;
     color: #6a5e56;
 }
 

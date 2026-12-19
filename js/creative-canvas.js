@@ -650,8 +650,55 @@
         let lastReaction = 0;
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+        const bubbleText = duckBubble.querySelector('.mascot-bubble-text') || duckBubble;
+        const bubbleSvg = duckBubble.querySelector('.mascot-cloud-svg');
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+
+        // Smooth storybook thought-cloud contours (compact for "hi!", full for multi-word thoughts)
+        const CLOUD_SHAPES = {
+            compact: {
+                viewBox: '0 0 130 76',
+                path: 'M 32 66 C 14 66, 8 52, 14 38 C 16 26, 28 20, 40 24 C 44 8, 68 4, 82 16 C 98 12, 114 22, 112 38 C 124 44, 122 66, 100 66 C 90 72, 74 72, 66 66 C 56 73, 40 72, 32 66 Z',
+                puffs: [[86, 80, 4.5], [92, 91, 2.8]],
+            },
+            wide: {
+                viewBox: '0 0 220 108',
+                path: 'M 44 92 C 18 92, 8 76, 12 56 C 14 38, 30 28, 44 33 C 44 14, 68 6, 86 16 C 102 1, 140 2, 154 20 C 174 14, 196 24, 196 42 C 214 52, 212 90, 180 92 C 166 102, 146 102, 134 94 C 120 105, 98 105, 86 94 C 72 102, 52 102, 44 92 Z',
+                puffs: [[154, 113, 5.6], [162, 126, 3.3]],
+            },
+        };
+
+        const makeEl = (tag, attrs) => {
+            const el = document.createElementNS(SVG_NS, tag);
+            for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+            return el;
+        };
+
+        const renderCloudShape = (isCompact) => {
+            if (!bubbleSvg) return;
+            duckBubble.classList.toggle('is-compact', isCompact);
+            const spec = isCompact ? CLOUD_SHAPES.compact : CLOUD_SHAPES.wide;
+            if (bubbleSvg.dataset.shape === (isCompact ? 'compact' : 'wide')) return;
+            bubbleSvg.dataset.shape = isCompact ? 'compact' : 'wide';
+            bubbleSvg.setAttribute('viewBox', spec.viewBox);
+            bubbleSvg.textContent = '';
+
+            const buildGroup = (fill, stroke) => {
+                const g = makeEl('g', { fill, stroke, 'stroke-width': '2', 'stroke-linejoin': 'round' });
+                g.appendChild(makeEl('path', { d: spec.path }));
+                for (const [cx, cy, r] of spec.puffs) g.appendChild(makeEl('circle', { cx, cy, r }));
+                return g;
+            };
+
+            const shadow = buildGroup('var(--sky-600)', 'var(--sky-600)');
+            shadow.setAttribute('transform', 'translate(3, 5)');
+            const cloud = buildGroup('#ffffff', 'var(--ink)');
+            bubbleSvg.append(shadow, cloud);
+        };
+
         const say = (msg, ms = 3600) => {
-            duckBubble.textContent = msg;
+            bubbleText.textContent = msg;
+            renderCloudShape(msg.trim().length <= 10);
             duckBubble.classList.add('is-visible');
             if (duckLive) duckLive.textContent = msg;
             duckMascot.classList.add('is-chatty');

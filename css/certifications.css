@@ -256,7 +256,7 @@ html.certifications-garden .personal-navbar,
 
 .page-certifications .projects-footer {
     color: var(--text-muted);
-    border-top: 1px dashed var(--border-color);
+    border-top: 1px solid rgba(18, 51, 44, 0.16);
 }
 
 /* ── Certifications Page Container ─── */
